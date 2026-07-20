@@ -48,11 +48,22 @@ const ROW3 = [
 
 function MarqueeRow({ items, direction = 'fwd' }: { items: any[], direction?: 'fwd' | 'rev' }) {
   const content = (
-    <div style={{ display: 'flex', gap: '4rem', paddingRight: '4rem', alignItems: 'center' }}>
+    <div style={{ display: 'flex', gap: '2rem', paddingRight: '2rem', alignItems: 'center' }}>
       {items.map((item, i) => (
-        <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '1.2rem' }}>
-          {item.icon && <item.icon style={{ fontSize: '2.5rem', color: '#fff', opacity: 0.9 }} />}
-          <span style={{ fontSize: '2rem', fontWeight: 600, color: '#fff', whiteSpace: 'nowrap', fontFamily: 'var(--font-inter)', letterSpacing: '-0.03em', opacity: 0.9 }}>
+        <div key={i} style={{ 
+          display: 'flex', 
+          alignItems: 'center', 
+          gap: '1rem',
+          padding: '1.2rem 2rem',
+          borderRadius: '16px',
+          background: 'rgba(255, 255, 255, 0.03)',
+          border: '1px solid rgba(255, 255, 255, 0.08)',
+          backdropFilter: 'blur(12px)',
+          WebkitBackdropFilter: 'blur(12px)',
+          boxShadow: '0 8px 32px 0 rgba(0, 0, 0, 0.2)',
+        }}>
+          {item.icon && <item.icon style={{ fontSize: '2rem', color: '#fff', opacity: 0.9 }} />}
+          <span style={{ fontSize: '1.4rem', fontWeight: 500, color: '#fff', whiteSpace: 'nowrap', fontFamily: 'var(--font-inter)', letterSpacing: '-0.02em', opacity: 0.9 }}>
             {item.name}
           </span>
         </div>
@@ -64,12 +75,7 @@ function MarqueeRow({ items, direction = 'fwd' }: { items: any[], direction?: 'f
     <div style={{
       width: '100%',
       overflow: 'hidden',
-      padding: '2.5rem 0',
-      borderTop: '1px solid rgba(255,255,255,0.05)',
-      borderBottom: '1px solid rgba(255,255,255,0.05)',
-      background: 'rgba(0, 0, 0, 0.2)',
-      backdropFilter: 'blur(10px)',
-      marginTop: '-1px' // collapse borders
+      padding: '1rem 0',
     }}>
       <div className={`marquee-track marquee-track--${direction}`}>
         {content}
@@ -133,7 +139,7 @@ export function Skills() {
       </div>
 
       {/* Marquees */}
-      <div style={{ display: 'flex', flexDirection: 'column' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
         <MarqueeRow items={ROW1} direction="fwd" />
         <MarqueeRow items={ROW2} direction="rev" />
         <MarqueeRow items={ROW3} direction="fwd" />

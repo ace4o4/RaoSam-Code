@@ -189,7 +189,7 @@ function AboutScene() {
   )
 }
 
-// ── Skills section removed (moved to 2D Marquee) ─────────────────────────────
+// ── Skills section moved to 2D Marquee ───────────────────────────────────────
 
 // ── Projects scene: abstract wireframe sculptures (Y = -34) ───────────────────
 function ProjectsScene() {
