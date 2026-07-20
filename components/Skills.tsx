@@ -1,72 +1,79 @@
 'use client'
 
-const SKILLS_ROW1 = [
-  'React', 'Next.js', 'TypeScript', 'Three.js', 'WebGL',
-  'TailwindCSS', 'GSAP', 'Framer Motion', 'Node.js', 'Express',
-  'React', 'Next.js', 'TypeScript', 'Three.js', 'WebGL',
-  'TailwindCSS', 'GSAP', 'Framer Motion', 'Node.js', 'Express',
+import {
+  SiFlutter, SiVuedotjs, SiReact, SiNextdotjs, SiVite, SiFigma, SiFramer, SiThreedotjs,
+  SiGraphql, SiPython, SiFastapi, SiPostman, SiSupabase, SiFirebase, SiMongodb, SiSqlite,
+  SiDocker, SiRender, SiVercel, SiNetlify, SiGit, SiGithub, SiGithubactions, SiCloudinary, SiDigitalocean
+} from 'react-icons/si'
+import { FaAws } from 'react-icons/fa'
+
+const ROW1 = [
+  { name: 'Flutter', icon: SiFlutter },
+  { name: 'Vue', icon: SiVuedotjs },
+  { name: 'React', icon: SiReact },
+  { name: 'Next.js', icon: SiNextdotjs },
+  { name: 'Vite', icon: SiVite },
+  { name: 'Figma', icon: SiFigma },
+  { name: 'Framer Motion', icon: SiFramer },
+  { name: 'Three.js', icon: SiThreedotjs },
+  { name: 'shadcn/ui', icon: null },
 ]
 
-const SKILLS_ROW2 = [
-  'GraphQL', 'PostgreSQL', 'MongoDB', 'Prisma', 'Docker',
-  'AWS', 'Figma', 'Python', 'Redis', 'GitHub Actions',
-  'GraphQL', 'PostgreSQL', 'MongoDB', 'Prisma', 'Docker',
-  'AWS', 'Figma', 'Python', 'Redis', 'GitHub Actions',
+const ROW2 = [
+  { name: 'GraphQL', icon: SiGraphql },
+  { name: 'Python', icon: SiPython },
+  { name: 'FastAPI', icon: SiFastapi },
+  { name: 'Postman', icon: SiPostman },
+  { name: 'Supabase', icon: SiSupabase },
+  { name: 'Firebase', icon: SiFirebase },
+  { name: 'MongoDB', icon: SiMongodb },
+  { name: 'SQLite', icon: SiSqlite },
 ]
 
-function MarqueeRow({
-  items,
-  reverse = false,
-}: {
-  items: string[]
-  reverse?: boolean
-}) {
-  return (
-    <div
-      style={{
-        overflow: 'hidden',
-        padding: '0.75rem 0',
-        borderTop: '1px solid var(--border)',
-        borderBottom: '1px solid var(--border)',
-        marginBottom: '1px',
-      }}
-    >
-      <div
-        className={`marquee-track ${reverse ? 'marquee-track--rev' : 'marquee-track--fwd'}`}
-      >
-        {items.map((skill, i) => (
-          <span
-            key={`${skill}-${i}`}
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.5rem',
-              padding: '0.4rem 1.25rem',
-              marginRight: '0.75rem',
-              border: '1px solid var(--border)',
-              borderRadius: '100px',
-              fontFamily: 'var(--font-mono)',
-              fontSize: '0.72rem',
-              letterSpacing: '0.08em',
-              color: 'var(--text-muted)',
-              whiteSpace: 'nowrap',
-              transition: 'color 0.2s, border-color 0.2s',
-              flexShrink: 0,
-            }}
-          >
-            <span
-              style={{
-                width: '5px',
-                height: '5px',
-                borderRadius: '50%',
-                background: 'var(--accent)',
-                opacity: 0.7,
-                flexShrink: 0,
-              }}
-            />
-            {skill}
+const ROW3 = [
+  { name: 'Docker', icon: SiDocker },
+  { name: 'Heroku', icon: null },
+  { name: 'Render', icon: SiRender },
+  { name: 'Vercel', icon: SiVercel },
+  { name: 'Netlify', icon: SiNetlify },
+  { name: 'Azure', icon: null },
+  { name: 'AWS', icon: FaAws },
+  { name: 'Git', icon: SiGit },
+  { name: 'GitHub', icon: SiGithub },
+  { name: 'GitHub Actions', icon: SiGithubactions },
+  { name: 'Cloudinary', icon: SiCloudinary },
+  { name: 'DigitalOcean', icon: SiDigitalocean },
+  { name: 'Boot.dev', icon: null },
+]
+
+function MarqueeRow({ items, direction = 'fwd' }: { items: any[], direction?: 'fwd' | 'rev' }) {
+  const content = (
+    <div style={{ display: 'flex', gap: '4rem', paddingRight: '4rem', alignItems: 'center' }}>
+      {items.map((item, i) => (
+        <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '1.2rem' }}>
+          {item.icon && <item.icon style={{ fontSize: '2.5rem', color: '#fff', opacity: 0.9 }} />}
+          <span style={{ fontSize: '2rem', fontWeight: 600, color: '#fff', whiteSpace: 'nowrap', fontFamily: 'var(--font-inter)', letterSpacing: '-0.03em', opacity: 0.9 }}>
+            {item.name}
           </span>
-        ))}
+        </div>
+      ))}
+    </div>
+  )
+
+  return (
+    <div style={{
+      width: '100%',
+      overflow: 'hidden',
+      padding: '2.5rem 0',
+      borderTop: '1px solid rgba(255,255,255,0.05)',
+      borderBottom: '1px solid rgba(255,255,255,0.05)',
+      background: 'rgba(0, 0, 0, 0.2)',
+      backdropFilter: 'blur(10px)',
+      marginTop: '-1px' // collapse borders
+    }}>
+      <div className={`marquee-track marquee-track--${direction}`}>
+        {content}
+        {content}
       </div>
     </div>
   )
@@ -79,6 +86,8 @@ export function Skills() {
       style={{
         padding: 'clamp(5rem, 10vw, 8rem) 0',
         overflow: 'hidden',
+        position: 'relative',
+        zIndex: 10, // above canvas
       }}
     >
       {/* Header */}
@@ -87,7 +96,7 @@ export function Skills() {
           padding: '0 clamp(1.5rem, 6vw, 4rem)',
           maxWidth: '1400px',
           margin: '0 auto',
-          marginBottom: '3.5rem',
+          marginBottom: '4rem',
           display: 'flex',
           alignItems: 'flex-end',
           justifyContent: 'space-between',
@@ -124,8 +133,11 @@ export function Skills() {
       </div>
 
       {/* Marquees */}
-      <MarqueeRow items={SKILLS_ROW1} />
-      <MarqueeRow items={SKILLS_ROW2} reverse />
+      <div style={{ display: 'flex', flexDirection: 'column' }}>
+        <MarqueeRow items={ROW1} direction="fwd" />
+        <MarqueeRow items={ROW2} direction="rev" />
+        <MarqueeRow items={ROW3} direction="fwd" />
+      </div>
     </section>
   )
 }

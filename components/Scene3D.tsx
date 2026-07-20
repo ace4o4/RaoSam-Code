@@ -2,7 +2,7 @@
 
 import { useRef, useMemo, useEffect, useState, Suspense } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
-import { Points, PointMaterial, Float } from '@react-three/drei'
+import { Points, PointMaterial, Float, Text, MeshReflectorMaterial } from '@react-three/drei'
 import * as THREE from 'three'
 
 // ── Camera ─────────────────────────────────────────────────────────────────────
@@ -189,57 +189,7 @@ function AboutScene() {
   )
 }
 
-// ── Skills scene: glowing node constellation (Y = -22) ────────────────────────
-const NODE_POSITIONS: [number, number, number][] = [
-  [0, 0, 0], [2.5, 1.2, -1], [-2.2, 1.5, 0.5], [1, -2, 1],
-  [-1.8, -1.5, -1], [3.2, -1.2, 0], [-3.2, 0.5, 1], [0.5, 2.8, -1.5],
-  [-0.5, -2.8, 0.5], [2.2, 2.2, 1], [-2.5, -0.5, -1.5], [3, 1.5, -0.5],
-]
-const NODE_COLORS = ['#e8729a', '#ffd0e0', '#c0487a']
-
-function SkillsScene() {
-  const linePositions = useMemo(() => {
-    const verts: number[] = []
-    for (let i = 0; i < NODE_POSITIONS.length; i++) {
-      for (let j = i + 1; j < NODE_POSITIONS.length; j++) {
-        const [ax, ay, az] = NODE_POSITIONS[i]
-        const [bx, by, bz] = NODE_POSITIONS[j]
-        if (Math.hypot(ax - bx, ay - by, az - bz) < 3.8)
-          verts.push(ax, ay, az, bx, by, bz)
-      }
-    }
-    return new Float32Array(verts)
-  }, [])
-
-  return (
-    <group position={[0, -22, 0]}>
-      {NODE_POSITIONS.map((pos, i) => (
-        <Float key={i} speed={1 + (i % 3) * 0.3} floatIntensity={0.3 + (i % 2) * 0.2}>
-          <mesh position={pos}>
-            <sphereGeometry args={[0.1 + (i % 3) * 0.04, 16, 16]} />
-            <meshStandardMaterial
-              color={NODE_COLORS[i % 3]}
-              emissive={NODE_COLORS[i % 3]}
-              emissiveIntensity={0.9}
-            />
-          </mesh>
-        </Float>
-      ))}
-      <lineSegments frustumCulled={false}>
-        <bufferGeometry>
-          <bufferAttribute
-            attach="attributes-position"
-            count={linePositions.length / 3}
-            array={linePositions}
-            itemSize={3}
-          />
-        </bufferGeometry>
-        <lineBasicMaterial color="#e8729a" transparent opacity={0.13} />
-      </lineSegments>
-      <pointLight color="#e8729a" intensity={3} distance={18} />
-    </group>
-  )
-}
+// ── Skills section removed (moved to 2D Marquee) ─────────────────────────────
 
 // ── Projects scene: abstract wireframe sculptures (Y = -34) ───────────────────
 function ProjectsScene() {
@@ -382,7 +332,6 @@ function SceneInner() {
       </Suspense>
       <HeroScene scrollRef={scrollRef} />
       <AboutScene />
-      <SkillsScene />
       <ProjectsScene />
       <ExperienceScene />
       <ContactScene />
