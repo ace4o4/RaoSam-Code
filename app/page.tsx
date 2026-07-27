@@ -39,29 +39,39 @@ export default async function Home() {
         <ProjectsClient repos={repos} />
         <Experience />
         <Hackathons />
-        <Contact />
+        {/* ── Contact and Footer with glassmorphic overlay over WebGL ── */}
+        <div
+          style={{
+            position: 'relative',
+            background: 'rgba(8, 8, 8, 0.65)',
+            backdropFilter: 'blur(2.5px)',
+            WebkitBackdropFilter: 'blur(2.5px)',
+            borderTop: '1px solid var(--border)',
+            width: '100%',
+          }}
+        >
+          <Contact />
+          
+          <footer
+            style={{
+              padding: '1.5rem clamp(1.5rem, 6vw, 4rem)',
+              borderTop: '1px solid var(--border)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: '1rem',
+              flexWrap: 'wrap',
+            }}
+          >
+            <p style={{ fontFamily: 'var(--font-mono)', fontSize: '0.65rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--text-muted)' }}>
+              © 2026 Satyam Yadav
+            </p>
+            <p style={{ fontFamily: 'var(--font-mono)', fontSize: '0.65rem', letterSpacing: '0.08em', color: 'var(--text-muted)' }}>
+              Built with Next.js · Three.js · WebGL
+            </p>
+          </footer>
+        </div>
       </main>
-
-      <footer
-        style={{
-          position: 'relative',
-          zIndex: 2,
-          padding: '1.5rem clamp(1.5rem, 6vw, 4rem)',
-          borderTop: '1px solid var(--border)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: '1rem',
-          flexWrap: 'wrap',
-        }}
-      >
-        <p style={{ fontFamily: 'var(--font-mono)', fontSize: '0.65rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--text-muted)' }}>
-          © 2026 Satyam Yadav
-        </p>
-        <p style={{ fontFamily: 'var(--font-mono)', fontSize: '0.65rem', letterSpacing: '0.08em', color: 'var(--text-muted)' }}>
-          Built with Next.js · Three.js · WebGL
-        </p>
-      </footer>
     </>
   )
 }

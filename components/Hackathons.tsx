@@ -111,28 +111,15 @@ export function Hackathons() {
         {HACKATHONS.map(({ icon: Icon, iconColor, placement, event, project, desc, tech }, i) => (
           <div
             key={event}
-            className="reveal"
+            className="reveal glass-3d glass-3d-hoverable"
             style={{
               transitionDelay: `${i * 80}ms`,
               padding: '1.75rem',
-              border: '1px solid var(--border)',
               borderRadius: '1.25rem',
-              background: 'var(--bg-secondary)',
               display: 'flex',
               flexDirection: 'column',
               gap: '0.75rem',
-              transition: 'border-color 0.2s, transform 0.2s',
               cursor: 'default',
-            }}
-            onMouseEnter={(e) => {
-              const el = e.currentTarget
-              el.style.borderColor = 'var(--accent)'
-              el.style.transform = 'translateY(-3px)'
-            }}
-            onMouseLeave={(e) => {
-              const el = e.currentTarget
-              el.style.borderColor = 'var(--border)'
-              el.style.transform = 'translateY(0)'
             }}
           >
             {/* Top */}

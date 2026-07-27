@@ -33,8 +33,7 @@ export function Contact() {
       ref={ref}
       style={{
         padding: 'clamp(6rem, 14vw, 12rem) clamp(1.5rem, 6vw, 4rem)',
-        background: 'var(--bg-secondary)',
-        borderTop: '1px solid var(--border)',
+        background: 'transparent',
         textAlign: 'center',
       }}
     >

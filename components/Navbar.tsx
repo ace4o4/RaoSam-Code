@@ -33,17 +33,13 @@ export function Navbar() {
       }}
     >
       <nav
+        className="glass-3d"
         style={{
           display: 'flex',
           alignItems: 'center',
           gap: '1.5rem',
-          background: 'rgba(8, 4, 6, 0.65)',
-          backdropFilter: 'blur(24px)',
-          WebkitBackdropFilter: 'blur(24px)',
-          border: '1px solid rgba(253,240,244,0.1)',
           borderRadius: '100px',
           padding: '0.4rem 0.4rem 0.4rem 1.5rem',
-          boxShadow: '0 8px 32px rgba(0,0,0,0.4)',
         }}
       >
         <Link

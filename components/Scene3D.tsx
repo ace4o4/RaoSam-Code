@@ -82,20 +82,13 @@ function VideoBackground({ scrollRef }: { scrollRef: React.MutableRefObject<numb
   const meshRef = useRef<THREE.Mesh>(null!)
 
   useEffect(() => {
-    const videos = ['/hero.mp4', '/second.mp4']
-    let idx = 0
     const v = document.createElement('video')
-    v.src = videos[0]
+    v.src = '/hero.mp4'
     v.autoplay = true
     v.muted = true
-    v.loop = false
+    v.loop = true
     v.playsInline = true
     v.play().catch(() => {})
-    v.addEventListener('ended', () => {
-      idx = (idx + 1) % videos.length
-      v.src = videos[idx]
-      v.play().catch(() => {})
-    })
     ;(window as any).__videoEl = v
     const texture = new THREE.VideoTexture(v)
     setTex(texture)
@@ -135,8 +128,9 @@ function HeroScene({ scrollRef }: { scrollRef: React.MutableRefObject<number> })
 
   useFrame((state) => {
     const t = state.clock.elapsedTime
-    ref.current.rotation.y = t * 0.07
-    ref.current.rotation.x = Math.sin(t * 0.035) * 0.2
+    const { x, y } = state.pointer
+    ref.current.rotation.y = THREE.MathUtils.lerp(ref.current.rotation.y, t * 0.07 + x * 0.35, 0.05)
+    ref.current.rotation.x = THREE.MathUtils.lerp(ref.current.rotation.x, Math.sin(t * 0.035) * 0.2 - y * 0.35, 0.05)
     ;(ref.current.material as THREE.PointsMaterial).opacity =
       Math.max(0, 1 - scrollRef.current * 12) * 0.65
   })
@@ -263,16 +257,50 @@ function ExperienceScene() {
   )
 }
 
+// ── Video plane (contact section only) ─────────────────────────────────────────
+function ContactVideoBackground({ scrollRef }: { scrollRef: React.MutableRefObject<number> }) {
+  const [tex, setTex] = useState<THREE.VideoTexture | null>(null)
+  const meshRef = useRef<THREE.Mesh>(null!)
+
+  useEffect(() => {
+    const v = document.createElement('video')
+    v.src = '/second.mp4'
+    v.autoplay = true
+    v.muted = true
+    v.loop = true
+    v.playsInline = true
+    v.play().catch(() => {})
+    const texture = new THREE.VideoTexture(v)
+    setTex(texture)
+    return () => { v.pause(); v.src = ''; texture.dispose() }
+  }, [])
+
+  useFrame(() => {
+    if (!meshRef.current) return
+    const mat = meshRef.current.material as THREE.MeshBasicMaterial
+    // Fade in from scroll progress 0.65 to 1.0
+    mat.opacity = Math.max(0, Math.min(1, (scrollRef.current - 0.65) * 3))
+  })
+
+  if (!tex) return null
+  return (
+    <mesh ref={meshRef} position={[0, -61, -8]}>
+      <planeGeometry args={[32, 18]} />
+      <meshBasicMaterial map={tex} transparent opacity={0} />
+    </mesh>
+  )
+}
+
 // ── Contact scene: pulsing core + orbiting particles (Y = -58) ───────────────
 function ContactScene() {
   const orbitRef = useRef<THREE.Group>(null!)
   const coreRef  = useRef<THREE.Mesh>(null!)
 
   const orbitPositions = useMemo<[number, number, number][]>(() =>
-    Array.from({ length: 80 }, (_, i) => {
-      const theta = (i / 80) * Math.PI * 2
-      const phi   = Math.acos(2 * (i / 80) - 1)
-      const r     = 2 + Math.sin(i * 0.7) * 0.6
+    Array.from({ length: 220 }, (_, i) => {
+      const theta = (i / 220) * Math.PI * 2
+      const phi   = Math.acos(2 * (i / 220) - 1)
+      const r     = 1.8 + Math.sin(i * 0.45) * 0.55
       return [
         r * Math.sin(phi) * Math.cos(theta),
         r * Math.sin(phi) * Math.sin(theta),
@@ -280,10 +308,14 @@ function ContactScene() {
       ]
     }), [])
 
-  useFrame((s) => {
-    const t = s.clock.elapsedTime
-    orbitRef.current.rotation.y = t * 0.18
-    orbitRef.current.rotation.x = Math.sin(t * 0.28) * 0.5
+  useFrame((state) => {
+    const t = state.clock.elapsedTime
+    const { x, y } = state.pointer
+    
+    // Rotate dynamically with time + mouse tilt
+    orbitRef.current.rotation.y = THREE.MathUtils.lerp(orbitRef.current.rotation.y, t * 0.18 + x * 0.4, 0.05)
+    orbitRef.current.rotation.x = THREE.MathUtils.lerp(orbitRef.current.rotation.x, Math.sin(t * 0.28) * 0.5 - y * 0.4, 0.05)
+    
     const pulse = 1 + Math.sin(t * 2) * 0.08
     coreRef.current.scale.setScalar(pulse)
   })
@@ -297,8 +329,8 @@ function ContactScene() {
       <group ref={orbitRef}>
         {orbitPositions.map((pos, i) => (
           <mesh key={i} position={pos}>
-            <sphereGeometry args={[0.04 + (i % 4) * 0.008, 8, 8]} />
-            <meshBasicMaterial color={i % 3 === 0 ? '#ffd0e0' : '#e8729a'} />
+            <sphereGeometry args={[0.018 + (i % 4) * 0.005, 8, 8]} />
+            <meshBasicMaterial color={i % 3 === 0 ? '#ffd0e0' : '#e8729a'} transparent opacity={0.75} />
           </mesh>
         ))}
       </group>
@@ -329,6 +361,7 @@ function SceneInner() {
       <Petals />
       <Suspense fallback={null}>
         <VideoBackground scrollRef={scrollRef} />
+        <ContactVideoBackground scrollRef={scrollRef} />
       </Suspense>
       <HeroScene scrollRef={scrollRef} />
       <AboutScene />

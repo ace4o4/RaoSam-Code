@@ -10,30 +10,16 @@ function ProjectCard({ repo }: { repo: Repo }) {
       target="_blank"
       rel="noopener noreferrer"
       data-cursor
+      className="glass-3d glass-3d-hoverable"
       style={{
         display: 'block',
         padding: '2rem',
-        border: '1px solid var(--border)',
         borderRadius: '1.25rem',
-        background: 'var(--bg-secondary)',
         textDecoration: 'none',
         color: 'inherit',
-        transition: 'border-color 0.25s, transform 0.25s, box-shadow 0.25s',
         cursor: 'none',
         position: 'relative',
         overflow: 'hidden',
-      }}
-      onMouseEnter={(e) => {
-        const el = e.currentTarget
-        el.style.borderColor = 'var(--accent)'
-        el.style.transform = 'translateY(-4px)'
-        el.style.boxShadow = '0 20px 60px -10px var(--shadow)'
-      }}
-      onMouseLeave={(e) => {
-        const el = e.currentTarget
-        el.style.borderColor = 'var(--border)'
-        el.style.transform = 'translateY(0)'
-        el.style.boxShadow = 'none'
       }}
     >
       {/* Top row */}

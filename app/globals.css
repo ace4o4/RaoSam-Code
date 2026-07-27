@@ -32,12 +32,17 @@ body {
   color: var(--text);
   font-family: var(--font-inter), system-ui, sans-serif;
   overflow-x: hidden;
+  letter-spacing: -0.015em;
 }
 
 /* 3D scroll mode — sections sit over WebGL canvas */
 main section,
 main > div {
   background: transparent !important;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  letter-spacing: -0.035em;
 }
 
 /* Boost text legibility over 3D backgrounds */
@@ -166,4 +171,29 @@ main h1, main h2, main h3, main p, main span {
   border-radius: 50%;
   filter: blur(80px);
   pointer-events: none;
+}
+
+/* Hard 3D Glassmorphism Effect */
+.glass-3d {
+  background: rgba(10, 6, 8, 0.76) !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  border: 1px solid rgba(253, 180, 200, 0.16) !important;
+  box-shadow: 
+    0 20px 45px -10px rgba(0, 0, 0, 0.8),
+    inset 0 1px 0 rgba(253, 240, 244, 0.22),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.45) !important;
+}
+
+/* Hoverable variant for 3D glass cards */
+.glass-3d-hoverable {
+  transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s !important;
+}
+.glass-3d-hoverable:hover {
+  border-color: var(--accent) !important;
+  transform: translateY(-4px) !important;
+  box-shadow: 
+    0 25px 50px -10px rgba(232, 114, 154, 0.22),
+    inset 0 1px 0 rgba(253, 240, 244, 0.35),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.45) !important;
 }
