@@ -1,12 +1,55 @@
 'use client'
 
+import { useEffect, useRef } from 'react'
+import { gsap } from '@/hooks/useGsap'
 import { IconGithub, IconLinkedin, IconTwitter } from './icons'
-
+import { Magnetic } from './Magnetic'
+import { DoodleDecoration } from './DoodleDecoration'
 
 export function Hero() {
+  const ref = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
+
+      // Entrance stagger with blur reveal
+      gsap.set('.hero-reveal', { opacity: 0, y: 30, filter: 'blur(10px)' })
+      
+      tl.to('.hero-reveal', {
+        opacity: 1,
+        y: 0,
+        filter: 'blur(0px)',
+        duration: 1.2,
+        stagger: 0.15,
+        ease: 'back.out(1.4)'
+      })
+
+      // Parallax scroll-away: hero content fades/moves up as you scroll
+      gsap.to('.hero-content', {
+        y: -100,
+        opacity: 0,
+        filter: 'blur(5px)',
+        ease: 'none',
+        scrollTrigger: {
+          trigger: el,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: 1,
+        },
+      })
+    }, el)
+
+    return () => ctx.revert()
+  }, [])
+
   return (
     <section
       id="hero"
+      ref={ref}
       style={{
         minHeight: '100vh',
         display: 'flex',
@@ -18,142 +61,133 @@ export function Hero() {
         textAlign: 'center',
       }}
     >
-      <p
-        className="section-label"
-        style={{ marginBottom: '1.75rem', letterSpacing: '0.3em' }}
-      >
-        Full-Stack Developer · Creative Engineer · India
-      </p>
+      <div className="hero-content" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+        <p
+          className="hero-reveal section-label doodle-font"
+          style={{ marginBottom: '2rem', fontSize: '1.25rem', letterSpacing: '0.1em', textTransform: 'none', color: 'var(--accent)' }}
+        >
+          Chapter I — The Beginning
+        </p>
 
-      <h1
-        style={{
-          fontFamily: 'var(--font-playfair)',
-          fontSize: 'clamp(3.5rem, 10vw, 8rem)',
-          fontWeight: 700,
-          lineHeight: 1.0,
-          color: '#fdf0f4',
-          marginBottom: '2rem',
-          maxWidth: '900px',
-        }}
-      >
-        Building{' '}
-        <em style={{ fontStyle: 'italic', color: 'var(--accent)' }}>
-          the Future
-        </em>
-        .
-      </h1>
-
-      <p
-        style={{
-          fontFamily: 'var(--font-inter)',
-          fontSize: 'clamp(0.9rem, 1.5vw, 1.1rem)',
-          color: 'rgba(253,240,244,0.6)',
-          maxWidth: '540px',
-          margin: '0 auto 2.5rem',
-          lineHeight: 1.7,
-        }}
-      >
-        I craft high-performance web experiences — from 3D interfaces to
-        distributed backend systems.
-      </p>
-
-      <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
-        <a
-          href="#contact"
+        <h1
+          className="hero-reveal story-text"
           style={{
-            display: 'inline-flex', alignItems: 'center', gap: '0.5rem',
-            padding: '0.85rem 2rem', background: 'var(--accent)',
-            color: '#08040a', borderRadius: '100px', textDecoration: 'none',
-            fontFamily: 'var(--font-mono)', fontSize: '0.75rem',
-            letterSpacing: '0.1em', textTransform: 'uppercase', fontWeight: 600,
-            transition: 'transform 0.2s, box-shadow 0.2s', cursor: 'none',
-          }}
-          onMouseEnter={(e) => {
-            e.currentTarget.style.transform = 'translateY(-2px)'
-            e.currentTarget.style.boxShadow = '0 8px 30px hsla(338,75%,68%,0.4)'
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.transform = 'translateY(0)'
-            e.currentTarget.style.boxShadow = 'none'
+            marginBottom: '1.5rem',
+            maxWidth: '1000px',
+            color: 'var(--text)',
+            position: 'relative'
           }}
         >
-          Hire Me →
-        </a>
-        <a
-          href="/resume.pdf"
-          download
+          Crafting <span style={{ color: 'var(--text-muted)' }}>experiences</span><br />
+          that tell a <span style={{ fontStyle: 'italic', position: 'relative' }}>
+            story
+            <DoodleDecoration type="underline" style={{ width: '80px', left: '-5px', bottom: '-20px' }} />
+          </span>.
+        </h1>
+
+        <p
+          className="hero-reveal"
           style={{
-            display: 'inline-flex', alignItems: 'center', gap: '0.5rem',
-            padding: '0.85rem 2rem', border: '1px solid rgba(253,240,244,0.25)',
-            color: '#fdf0f4', borderRadius: '100px', textDecoration: 'none',
-            fontFamily: 'var(--font-mono)', fontSize: '0.75rem',
-            letterSpacing: '0.1em', textTransform: 'uppercase', transition: 'border-color 0.2s', cursor: 'none',
+            fontFamily: 'var(--font-inter)',
+            fontSize: 'clamp(1rem, 1.5vw, 1.25rem)',
+            color: 'var(--text-muted)',
+            maxWidth: '600px',
+            margin: '0 auto 3rem',
+            lineHeight: 1.6,
           }}
-          onMouseEnter={(e) => { e.currentTarget.style.borderColor = 'var(--accent)' }}
-          onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'rgba(253,240,244,0.25)' }}
         >
-          View CV
-        </a>
+          I'm Satyam Yadav. An engineer and designer building minimal, high-performance digital spaces.
+        </p>
+
+        <div className="hero-reveal" style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+          <Magnetic>
+            <a
+              href="#about"
+              style={{
+                display: 'inline-flex', alignItems: 'center', gap: '0.5rem',
+                padding: '1rem 2.5rem', background: 'var(--text)',
+                color: 'var(--bg)', borderRadius: '100px', textDecoration: 'none',
+                fontFamily: 'var(--font-mono)', fontSize: '0.75rem',
+                letterSpacing: '0.15em', textTransform: 'uppercase', fontWeight: 500,
+                transition: 'transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background 0.4s', cursor: 'none',
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.background = '#e0e0e0'
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.background = 'var(--text)'
+              }}
+            >
+              Read On
+            </a>
+          </Magnetic>
+        </div>
+        
+        {/* Replaced static arrow with auto-drawing doodle */}
+        <DoodleDecoration type="arrow" className="hero-reveal" style={{ width: '60px', height: '60px', marginTop: '1rem', position: 'relative' }} />
       </div>
 
       {/* Social links */}
       <div
+        className="hero-socials"
         style={{
           position: 'absolute', bottom: '2rem', left: '2rem',
           display: 'flex', gap: '1rem',
         }}
       >
         {[
-          { icon: <IconTwitter size={20} />, href: 'https://twitter.com/RaoSamCode', label: 'Twitter' },
-          { icon: <IconGithub size={20} />, href: 'https://github.com/RaoSam-Code', label: 'GitHub' },
-          { icon: <IconLinkedin size={20} />, href: 'https://linkedin.com/in/satyamyadav08', label: 'LinkedIn' },
+          { icon: <IconTwitter size={18} />, href: 'https://twitter.com/RaoSamCode', label: 'Twitter' },
+          { icon: <IconGithub size={18} />, href: 'https://github.com/RaoSam-Code', label: 'GitHub' },
+          { icon: <IconLinkedin size={18} />, href: 'https://linkedin.com/in/satyamyadav08', label: 'LinkedIn' },
         ].map(({ icon, href, label }) => (
-          <a
-            key={label}
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={label}
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              width: '46px',
-              height: '46px',
-              borderRadius: '50%',
-              border: '1px solid rgba(253,240,244,0.15)',
-              color: 'rgba(253,240,244,0.6)',
-              textDecoration: 'none',
-              transition: 'all 0.25s',
-              cursor: 'none',
-            }}
-            onMouseEnter={(e) => { 
-              e.currentTarget.style.color = 'var(--accent)'
-              e.currentTarget.style.borderColor = 'var(--accent)'
-              e.currentTarget.style.transform = 'translateY(-2px)'
-            }}
-            onMouseLeave={(e) => { 
-              e.currentTarget.style.color = 'rgba(253,240,244,0.6)'
-              e.currentTarget.style.borderColor = 'rgba(253,240,244,0.15)'
-              e.currentTarget.style.transform = 'translateY(0)'
-            }}
-          >
-            {icon}
-          </a>
+          <Magnetic key={label}>
+            <a
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={label}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                width: '44px',
+                height: '44px',
+                borderRadius: '50%',
+                border: '1px solid var(--border)',
+                color: 'var(--text-muted)',
+                textDecoration: 'none',
+                transition: 'all 0.4s ease',
+                cursor: 'none',
+              }}
+              onMouseEnter={(e) => { 
+                e.currentTarget.style.color = 'var(--bg)'
+                e.currentTarget.style.background = 'var(--text)'
+                e.currentTarget.style.borderColor = 'var(--text)'
+              }}
+              onMouseLeave={(e) => { 
+                e.currentTarget.style.color = 'var(--text-muted)'
+                e.currentTarget.style.background = 'transparent'
+                e.currentTarget.style.borderColor = 'var(--border)'
+              }}
+            >
+              {icon}
+            </a>
+          </Magnetic>
         ))}
       </div>
 
       {/* Scroll hint */}
       <div
+        className="hero-scroll-hint"
         style={{
-          position: 'absolute', bottom: '2.25rem', left: '50%',
+          position: 'absolute', bottom: '2.5rem', left: '50%',
           transform: 'translateX(-50%)',
-          display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.5rem',
+          display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.75rem',
         }}
       >
-        <div style={{ width: '1px', height: '40px', background: 'linear-gradient(to bottom, rgba(253,180,200,0.5), transparent)' }} />
-        <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.55rem', letterSpacing: '0.2em', color: 'rgba(253,240,244,0.3)', textTransform: 'uppercase' }}>
-          Scroll
+        <div style={{ width: '1px', height: '40px', background: 'linear-gradient(to bottom, var(--text-muted), transparent)' }} />
+        <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.6rem', letterSpacing: '0.25em', color: 'var(--text-muted)', textTransform: 'uppercase' }}>
+          Begin
         </span>
       </div>
     </section>

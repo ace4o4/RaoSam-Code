@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 export function Cursor() {
   const dotRef = useRef<HTMLDivElement>(null)
@@ -8,8 +8,14 @@ export function Cursor() {
   const pos = useRef({ x: 0, y: 0 })
   const ring = useRef({ x: 0, y: 0 })
   const raf = useRef<number>(0)
+  const [isTouch, setIsTouch] = useState(false)
 
   useEffect(() => {
+    if (window.matchMedia('(pointer: coarse)').matches) {
+      setIsTouch(true)
+      return
+    }
+
     const dot = dotRef.current
     const ringEl = ringRef.current
     if (!dot || !ringEl) return
@@ -50,6 +56,8 @@ export function Cursor() {
       observer.disconnect()
     }
   }, [])
+
+  if (isTouch) return null
 
   return (
     <>

@@ -1,6 +1,8 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
+import { gsap } from '@/hooks/useGsap'
+import { useScrollReveal } from '@/hooks/useGsap'
 
 const SOCIALS = [
   { label: 'GitHub', href: 'https://github.com/RaoSam-Code' },
@@ -10,21 +12,31 @@ const SOCIALS = [
 
 export function Contact() {
   const ref = useRef<HTMLElement>(null)
+  useScrollReveal(ref)
 
+  // Scale-up entrance for heading
   useEffect(() => {
     const el = ref.current
     if (!el) return
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          el.querySelectorAll('.reveal').forEach((r) => r.classList.add('visible'))
-          observer.disconnect()
-        }
-      },
-      { threshold: 0.2 }
-    )
-    observer.observe(el)
-    return () => observer.disconnect()
+
+    const ctx = gsap.context(() => {
+      const heading = el.querySelector('.contact-heading')
+      if (heading) {
+        gsap.from(heading, {
+          scale: 0.85,
+          opacity: 0,
+          duration: 1,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: heading,
+            start: 'top 85%',
+            toggleActions: 'play none none none',
+          },
+        })
+      }
+    }, el)
+
+    return () => ctx.revert()
   }, [])
 
   return (
@@ -43,11 +55,13 @@ export function Contact() {
         </p>
 
         <h2
-          className="reveal"
+          className="contact-heading reveal"
           style={{
-            fontFamily: 'var(--font-playfair)',
+            fontFamily: 'var(--font-parisian)',
             fontSize: 'clamp(2.5rem, 7vw, 5.5rem)',
-            fontWeight: 700,
+            fontWeight: 'normal',
+            letterSpacing: '0.02em',
+            textTransform: 'uppercase',
             lineHeight: 1.1,
             color: 'var(--text)',
             marginBottom: '2rem',
@@ -76,9 +90,11 @@ export function Contact() {
           <a
             href="mailto:hello@luxelaps.xyz"
             style={{
-              fontFamily: 'var(--font-playfair)',
+              fontFamily: 'var(--font-parisian)',
               fontSize: 'clamp(1.2rem, 3vw, 2rem)',
-              fontWeight: 700,
+              fontWeight: 'normal',
+              letterSpacing: '0.05em',
+              textTransform: 'uppercase',
               color: 'var(--text)',
               textDecoration: 'none',
               borderBottom: '2px solid var(--accent)',

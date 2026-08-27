@@ -1,108 +1,71 @@
 'use client'
 
-import {
-  SiFlutter, SiVuedotjs, SiReact, SiNextdotjs, SiVite, SiFigma, SiFramer, SiThreedotjs,
-  SiGraphql, SiPython, SiFastapi, SiPostman, SiSupabase, SiFirebase, SiMongodb, SiSqlite,
-  SiDocker, SiRender, SiVercel, SiNetlify, SiGit, SiGithub, SiGithubactions, SiCloudinary, SiDigitalocean
-} from 'react-icons/si'
-import { FaAws } from 'react-icons/fa'
+import { useRef, useEffect } from 'react'
+import { gsap } from '@/hooks/useGsap'
 
-const ROW1 = [
-  { name: 'Flutter', icon: SiFlutter },
-  { name: 'Vue', icon: SiVuedotjs },
-  { name: 'React', icon: SiReact },
-  { name: 'Next.js', icon: SiNextdotjs },
-  { name: 'Vite', icon: SiVite },
-  { name: 'Figma', icon: SiFigma },
-  { name: 'Framer Motion', icon: SiFramer },
-  { name: 'Three.js', icon: SiThreedotjs },
-  { name: 'shadcn/ui', icon: null },
+const SKILL_CATEGORIES = [
+  {
+    title: 'Frontend & UI',
+    skills: ['React', 'Next.js', 'Vue', 'Framer Motion', 'Three.js', 'WebGL', 'Tailwind CSS']
+  },
+  {
+    title: 'Backend & Data',
+    skills: ['Node.js', 'Python', 'FastAPI', 'PostgreSQL', 'MongoDB', 'Supabase', 'GraphQL']
+  },
+  {
+    title: 'Infrastructure & Tools',
+    skills: ['AWS', 'Docker', 'Vercel', 'GitHub Actions', 'Linux', 'Figma', 'Git']
+  }
 ]
-
-const ROW2 = [
-  { name: 'GraphQL', icon: SiGraphql },
-  { name: 'Python', icon: SiPython },
-  { name: 'FastAPI', icon: SiFastapi },
-  { name: 'Postman', icon: SiPostman },
-  { name: 'Supabase', icon: SiSupabase },
-  { name: 'Firebase', icon: SiFirebase },
-  { name: 'MongoDB', icon: SiMongodb },
-  { name: 'SQLite', icon: SiSqlite },
-]
-
-const ROW3 = [
-  { name: 'Docker', icon: SiDocker },
-  { name: 'Heroku', icon: null },
-  { name: 'Render', icon: SiRender },
-  { name: 'Vercel', icon: SiVercel },
-  { name: 'Netlify', icon: SiNetlify },
-  { name: 'Azure', icon: null },
-  { name: 'AWS', icon: FaAws },
-  { name: 'Git', icon: SiGit },
-  { name: 'GitHub', icon: SiGithub },
-  { name: 'GitHub Actions', icon: SiGithubactions },
-  { name: 'Cloudinary', icon: SiCloudinary },
-  { name: 'DigitalOcean', icon: SiDigitalocean },
-  { name: 'Boot.dev', icon: null },
-]
-
-function MarqueeRow({ items, direction = 'fwd' }: { items: any[], direction?: 'fwd' | 'rev' }) {
-  const content = (
-    <div style={{ display: 'flex', gap: '2rem', paddingRight: '2rem', alignItems: 'center' }}>
-      {items.map((item, i) => (
-        <div key={i} style={{ 
-          display: 'flex', 
-          alignItems: 'center', 
-          gap: '1rem',
-          padding: '1.2rem 2rem',
-          borderRadius: '16px',
-          background: 'rgba(255, 255, 255, 0.03)',
-          border: '1px solid rgba(255, 255, 255, 0.08)',
-          backdropFilter: 'blur(12px)',
-          WebkitBackdropFilter: 'blur(12px)',
-          boxShadow: '0 8px 32px 0 rgba(0, 0, 0, 0.2)',
-        }}>
-          {item.icon && <item.icon style={{ fontSize: '2rem', color: '#fff', opacity: 0.9 }} />}
-          <span style={{ fontSize: '1.4rem', fontWeight: 500, color: '#fff', whiteSpace: 'nowrap', fontFamily: 'var(--font-inter)', letterSpacing: '-0.02em', opacity: 0.9 }}>
-            {item.name}
-          </span>
-        </div>
-      ))}
-    </div>
-  )
-
-  return (
-    <div style={{
-      width: '100%',
-      overflow: 'hidden',
-      padding: '1rem 0',
-    }}>
-      <div className={`marquee-track marquee-track--${direction}`}>
-        {content}
-        {content}
-      </div>
-    </div>
-  )
-}
 
 export function Skills() {
+  const ref = useRef<HTMLElement>(null)
+  
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+
+    const elements = el.querySelectorAll('.story-reveal')
+    
+    elements.forEach((elem) => {
+      gsap.fromTo(elem, 
+        { opacity: 0, y: 30, filter: 'blur(10px)' },
+        { 
+          opacity: 1, 
+          y: 0, 
+          filter: 'blur(0px)',
+          duration: 1.2,
+          ease: 'back.out(1.4)',
+          scrollTrigger: {
+            trigger: elem,
+            start: 'top 85%',
+          }
+        }
+      )
+    })
+  }, [])
+
   return (
     <section
       id="skills"
+      ref={ref}
       style={{
-        padding: 'clamp(5rem, 10vw, 8rem) 0',
-        overflow: 'hidden',
+        padding: 'clamp(8rem, 15vw, 12rem) clamp(1.5rem, 6vw, 4rem)',
+        maxWidth: '1400px',
+        margin: '0 auto',
+        minHeight: '100vh',
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'center',
         position: 'relative',
-        zIndex: 10, // above canvas
+        zIndex: 10,
       }}
     >
       {/* Header */}
       <div
+        className="story-reveal"
         style={{
-          padding: '0 clamp(1.5rem, 6vw, 4rem)',
-          maxWidth: '1400px',
-          margin: '0 auto',
-          marginBottom: '4rem',
+          marginBottom: '5rem',
           display: 'flex',
           alignItems: 'flex-end',
           justifyContent: 'space-between',
@@ -111,38 +74,76 @@ export function Skills() {
         }}
       >
         <div>
-          <p className="section-label" style={{ marginBottom: '0.75rem' }}>
-            02 / Skills
+          <p className="section-label doodle-font" style={{ marginBottom: '1.5rem', fontSize: '1.25rem', letterSpacing: '0.1em', textTransform: 'none', color: 'var(--accent)' }}>
+            Chapter III
           </p>
           <h2
-            style={{
-              fontFamily: 'var(--font-playfair)',
-              fontSize: 'clamp(2rem, 4vw, 3rem)',
-              fontWeight: 700,
-              color: 'var(--text)',
-            }}
+            className="story-text"
+            style={{ color: 'var(--text)' }}
           >
-            What I work with
+            The <span style={{ fontStyle: 'italic', color: 'var(--text-muted)' }}>Arsenal</span>
           </h2>
         </div>
         <p
           style={{
             color: 'var(--text-muted)',
-            fontSize: '0.9rem',
-            maxWidth: '320px',
+            fontSize: '1rem',
+            maxWidth: '380px',
             lineHeight: 1.7,
             fontFamily: 'var(--font-inter)',
           }}
         >
-          A curated set of tools I reach for daily — from UI to infrastructure.
+          Tools and technologies I command to bring digital concepts into reality. Precision and performance are paramount.
         </p>
       </div>
 
-      {/* Marquees */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-        <MarqueeRow items={ROW1} direction="fwd" />
-        <MarqueeRow items={ROW2} direction="rev" />
-        <MarqueeRow items={ROW3} direction="fwd" />
+      {/* Grid */}
+      <div 
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+          gap: '4rem',
+        }}
+      >
+        {SKILL_CATEGORIES.map((category, i) => {
+          const rotateClass = `rotate-${(i % 4) + 1}`
+          return (
+          <div key={i} className={`story-reveal doodle-border ${rotateClass}`} style={{ padding: '2.5rem 2rem', background: 'var(--glass)' }}>
+            <div className="masking-tape" style={{ transform: `translateX(-50%) rotate(${i % 2 === 0 ? '-3deg' : '2deg'})` }}></div>
+            <h3
+              style={{
+                fontFamily: 'var(--doodle-font)',
+                fontSize: '1.75rem',
+                color: 'var(--text)',
+                paddingBottom: '1.25rem',
+                borderBottom: '2px dashed var(--border)',
+                marginBottom: '1.5rem',
+              }}
+            >
+              {category.title}
+            </h3>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.8rem' }}>
+              {category.skills.map((skill, j) => (
+                <span 
+                  key={j}
+                  style={{
+                    fontFamily: 'var(--font-inter)',
+                    fontSize: '0.9rem',
+                    fontWeight: 500,
+                    color: 'var(--text)',
+                    background: 'var(--bg-secondary)',
+                    padding: '0.4rem 1rem',
+                    borderRadius: '255px 15px 225px 15px/15px 225px 15px 255px',
+                    border: '1px solid var(--border)',
+                    boxShadow: '2px 2px 0px var(--accent-dim)'
+                  }}
+                >
+                  {skill}
+                </span>
+              ))}
+            </div>
+          </div>
+        )})}
       </div>
     </section>
   )

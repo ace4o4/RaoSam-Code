@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
+import { gsap } from '@/hooks/useGsap'
 
 const EXPERIENCES = [
   {
@@ -25,25 +26,44 @@ const EXPERIENCES = [
 
 export function Experience() {
   const ref = useRef<HTMLElement>(null)
-  const lineRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const el = ref.current
-    const line = lineRef.current
-    if (!el || !line) return
+    if (!el) return
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          el.querySelectorAll('.reveal').forEach((r) => r.classList.add('visible'))
-          line.classList.add('drawn')
-          observer.disconnect()
-        }
-      },
-      { threshold: 0.15 }
-    )
-    observer.observe(el)
-    return () => observer.disconnect()
+    const ctx = gsap.context(() => {
+      // Timeline line draws as you scroll through section
+      const line = el.querySelector('.timeline-line')
+      if (line) {
+        gsap.fromTo(line,
+          { scaleY: 0 },
+          {
+            scaleY: 1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 60%',
+              end: 'bottom 70%',
+              scrub: 1,
+            },
+          }
+        )
+      }
+
+      // Timeline items slide in with stagger and blur
+      const items = el.querySelectorAll('.story-reveal')
+      items.forEach((item) => {
+        gsap.fromTo(item, 
+          { opacity: 0, y: 40, filter: 'blur(10px)' },
+          { 
+            opacity: 1, y: 0, filter: 'blur(0px)', duration: 1.2, ease: 'power2.out',
+            scrollTrigger: { trigger: item, start: 'top 85%' }
+          }
+        )
+      })
+    }, el)
+
+    return () => ctx.revert()
   }, [])
 
   return (
@@ -51,86 +71,94 @@ export function Experience() {
       id="experience"
       ref={ref}
       style={{
-        padding: 'clamp(5rem, 10vw, 8rem) clamp(1.5rem, 6vw, 4rem)',
+        padding: 'clamp(8rem, 15vw, 12rem) clamp(1.5rem, 6vw, 4rem)',
         maxWidth: '1400px',
         margin: '0 auto',
+        minHeight: '100vh',
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'center'
       }}
     >
       {/* Header */}
-      <div className="reveal" style={{ marginBottom: '4rem' }}>
-        <p className="section-label" style={{ marginBottom: '0.75rem' }}>
-          04 / Experience
+      <div className="story-reveal" style={{ marginBottom: '5rem' }}>
+        <p className="section-label doodle-font" style={{ marginBottom: '1.5rem', fontSize: '1.25rem', letterSpacing: '0.1em', textTransform: 'none', color: 'var(--accent)' }}>
+          Chapter V
         </p>
         <h2
+          className="story-text"
           style={{
-            fontFamily: 'var(--font-playfair)',
-            fontSize: 'clamp(2rem, 4vw, 3rem)',
-            fontWeight: 700,
             color: 'var(--text)',
           }}
         >
-          Where I&apos;ve been
+          The <span style={{ fontStyle: 'italic', color: 'var(--text-muted)' }}>Journey</span>
         </h2>
       </div>
 
       {/* Timeline */}
-      <div style={{ position: 'relative', paddingLeft: '2.5rem' }}>
+      <div style={{ position: 'relative', paddingLeft: '3rem' }}>
         {/* Animated vertical line */}
         <div
-          ref={lineRef}
           className="timeline-line"
-          style={{ height: '100%' }}
+          style={{ 
+            position: 'absolute',
+            left: '0',
+            top: '0',
+            width: '1px',
+            height: '100%',
+            background: 'var(--text)',
+            opacity: 0.15,
+            transformOrigin: 'top center'
+          }}
         />
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '3.5rem' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '4rem' }}>
           {EXPERIENCES.map(({ year, role, company, desc }, i) => (
             <div
               key={year + role}
-              className="reveal"
+              className="story-reveal timeline-item"
               style={{
-                transitionDelay: `${i * 120}ms`,
                 display: 'grid',
-                gridTemplateColumns: '5rem 1fr',
-                gap: '2rem',
+                gridTemplateColumns: '1fr',
+                gap: '1rem',
                 alignItems: 'start',
+                position: 'relative'
               }}
             >
-              {/* Year */}
-              <div style={{ position: 'relative' }}>
-                {/* Dot on line */}
-                <span
-                  style={{
-                    position: 'absolute',
-                    left: '-2.75rem',
-                    top: '0.35rem',
-                    width: '8px',
-                    height: '8px',
-                    borderRadius: '50%',
-                    background: 'var(--accent)',
-                    boxShadow: '0 0 12px var(--accent)',
-                  }}
-                />
+              {/* Dot on line */}
+              <span
+                style={{
+                  position: 'absolute',
+                  left: '-3.25rem',
+                  top: '0.4rem',
+                  width: '9px',
+                  height: '9px',
+                  borderRadius: '50%',
+                  background: 'var(--bg)',
+                  border: '1px solid var(--text)',
+                }}
+              />
+              
+              <div className="doodle-border" style={{ padding: '1.5rem 2rem', marginLeft: '1rem', width: '100%' }}>
                 <p
                   style={{
                     fontFamily: 'var(--font-mono)',
                     fontSize: '0.7rem',
-                    letterSpacing: '0.1em',
-                    color: 'var(--accent)',
+                    letterSpacing: '0.15em',
+                    color: 'var(--text-muted)',
+                    marginBottom: '1rem',
                   }}
                 >
                   {year}
                 </p>
-              </div>
-
-              {/* Content */}
-              <div>
                 <h3
                   style={{
-                    fontFamily: 'var(--font-playfair)',
-                    fontSize: '1.4rem',
-                    fontWeight: 700,
+                    fontFamily: 'var(--font-inter)',
+                    fontSize: '1.5rem',
+                    fontWeight: 300,
+                    letterSpacing: '-0.02em',
                     color: 'var(--text)',
-                    marginBottom: '0.25rem',
+                    marginBottom: '0.35rem',
                   }}
                 >
                   {role}
@@ -138,11 +166,10 @@ export function Experience() {
                 <p
                   style={{
                     fontFamily: 'var(--font-mono)',
-                    fontSize: '0.7rem',
-                    letterSpacing: '0.1em',
-                    color: 'var(--accent)',
-                    opacity: 0.8,
-                    marginBottom: '0.85rem',
+                    fontSize: '0.65rem',
+                    letterSpacing: '0.15em',
+                    color: 'var(--text-muted)',
+                    marginBottom: '1.25rem',
                     textTransform: 'uppercase',
                   }}
                 >
@@ -152,8 +179,8 @@ export function Experience() {
                   style={{
                     color: 'var(--text-muted)',
                     fontSize: '0.95rem',
-                    lineHeight: 1.75,
-                    maxWidth: '560px',
+                    lineHeight: 1.7,
+                    maxWidth: '600px',
                   }}
                 >
                   {desc}

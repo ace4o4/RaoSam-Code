@@ -1,14 +1,15 @@
 import type { Metadata } from 'next'
-import { Cormorant_Garamond, Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google'
+import { Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google'
 import './globals.css'
 import { Cursor } from '@/components/Cursor'
 import { SmoothScroll } from '@/components/SmoothScroll'
+import { Mascot } from '@/components/Mascot'
 
-const cormorant = Cormorant_Garamond({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  style: ['normal', 'italic'],
-  variable: '--font-playfair',
+import localFont from 'next/font/local'
+
+const parisian = localFont({
+  src: '../public/fonts/PARISIAN.ttf',
+  variable: '--font-parisian',
   display: 'swap',
 })
 
@@ -52,11 +53,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${jakarta.variable} ${mono.variable}`}
+      className={`${parisian.variable} ${jakarta.variable} ${mono.variable}`}
     >
-      <body>
+      <body suppressHydrationWarning>
         <SmoothScroll>
           <Cursor />
+          <Mascot />
           {children}
         </SmoothScroll>
       </body>

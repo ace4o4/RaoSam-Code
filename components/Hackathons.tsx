@@ -1,6 +1,8 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
+import { gsap } from '@/hooks/useGsap'
+import { useScrollReveal } from '@/hooks/useGsap'
 import { IconTrophy, IconMedal, IconAward, IconStar } from './icons'
 import type { FC } from 'react'
 
@@ -55,21 +57,33 @@ const HACKATHONS: {
 
 export function Hackathons() {
   const ref = useRef<HTMLElement>(null)
+  useScrollReveal(ref)
 
+  // Stagger cards in with subtle rotation
   useEffect(() => {
     const el = ref.current
     if (!el) return
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          el.querySelectorAll('.reveal').forEach((r) => r.classList.add('visible'))
-          observer.disconnect()
-        }
-      },
-      { threshold: 0.1 }
-    )
-    observer.observe(el)
-    return () => observer.disconnect()
+
+    const ctx = gsap.context(() => {
+      const cards = el.querySelectorAll('.hack-card')
+      cards.forEach((card, i) => {
+        gsap.from(card, {
+          opacity: 0,
+          y: 50,
+          rotateX: 4,
+          duration: 0.8,
+          delay: i * 0.1,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: card,
+            start: 'top 90%',
+            toggleActions: 'play none none none',
+          },
+        })
+      })
+    }, el)
+
+    return () => ctx.revert()
   }, [])
 
   return (
@@ -89,9 +103,11 @@ export function Hackathons() {
         </p>
         <h2
           style={{
-            fontFamily: 'var(--font-playfair)',
+            fontFamily: 'var(--font-parisian)',
             fontSize: 'clamp(2rem, 4vw, 3rem)',
-            fontWeight: 700,
+            fontWeight: 'normal',
+            letterSpacing: '0.05em',
+            textTransform: 'uppercase',
             color: 'var(--text)',
           }}
         >
@@ -101,25 +117,24 @@ export function Hackathons() {
 
       {/* Grid */}
       <div
-        className="stagger"
         style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 320px), 1fr))',
           gap: '1.25rem',
         }}
       >
-        {HACKATHONS.map(({ icon: Icon, iconColor, placement, event, project, desc, tech }, i) => (
+        {HACKATHONS.map(({ icon: Icon, iconColor, placement, event, project, desc, tech }) => (
           <div
             key={event}
-            className="reveal glass-3d glass-3d-hoverable"
+            className="hack-card glass-3d glass-3d-hoverable"
             style={{
-              transitionDelay: `${i * 80}ms`,
               padding: '1.75rem',
               borderRadius: '1.25rem',
               display: 'flex',
               flexDirection: 'column',
               gap: '0.75rem',
               cursor: 'default',
+              transformStyle: 'preserve-3d',
             }}
           >
             {/* Top */}
@@ -170,9 +185,10 @@ export function Hackathons() {
               </p>
               <h3
                 style={{
-                  fontFamily: 'var(--font-playfair)',
+                  fontFamily: 'var(--font-parisian)',
                   fontSize: '1.2rem',
-                  fontWeight: 700,
+                  fontWeight: 'normal',
+                  letterSpacing: '0.05em',
                   color: 'var(--text)',
                 }}
               >

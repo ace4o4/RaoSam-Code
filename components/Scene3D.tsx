@@ -1,8 +1,8 @@
 'use client'
 
-import { useRef, useMemo, useEffect, useState, Suspense } from 'react'
+import { useRef, useMemo, useEffect, Suspense } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
-import { Points, PointMaterial, Float, Text, MeshReflectorMaterial } from '@react-three/drei'
+import { Points, PointMaterial, Float } from '@react-three/drei'
 import * as THREE from 'three'
 
 // ── Camera ─────────────────────────────────────────────────────────────────────
@@ -17,108 +17,38 @@ function CameraRig({ scrollRef }: { scrollRef: React.MutableRefObject<number> })
   return null
 }
 
-// ── Ambient star field ─────────────────────────────────────────────────────────
-function Stars() {
+// ── Ambient Dust (Minimal replacement for stars/petals) ────────────────────────
+function Dust() {
   const ref = useRef<THREE.Points>(null!)
   const positions = useMemo(() => {
-    const arr = new Float32Array(4000 * 3)
-    for (let i = 0; i < 4000; i++) {
+    const arr = new Float32Array(5000 * 3)
+    for (let i = 0; i < 5000; i++) {
       arr[i * 3]     = (Math.random() - 0.5) * 200
       arr[i * 3 + 1] = (Math.random() - 0.5) * 150
       arr[i * 3 + 2] = (Math.random() - 0.5) * 80
     }
     return arr
   }, [])
-  useFrame((_, dt) => { ref.current.rotation.y += dt * 0.004 })
+  useFrame((_, dt) => { 
+    ref.current.rotation.y += dt * 0.002
+    ref.current.rotation.x += dt * 0.001
+  })
   return (
     <Points ref={ref} positions={positions} stride={3} frustumCulled={false}>
-      <PointMaterial transparent color="#ffd0e0" size={0.05} sizeAttenuation depthWrite={false} opacity={0.28} />
+      <PointMaterial transparent color="#1c1c1e" size={0.03} sizeAttenuation depthWrite={false} opacity={0.3} />
     </Points>
   )
 }
 
-// ── Falling cherry blossom petals ──────────────────────────────────────────────
-function Petals() {
-  const meshRef = useRef<THREE.InstancedMesh>(null!)
-  const dummy = useMemo(() => new THREE.Object3D(), [])
-  const COUNT = 280
-
-  const geo = useMemo(() => new THREE.PlaneGeometry(1, 1.2), [])
-  const mat = useMemo(() => new THREE.MeshBasicMaterial({
-    color: '#ffb0c8', transparent: true, opacity: 0.72, side: THREE.DoubleSide,
-  }), [])
-
-  const data = useMemo(() => Array.from({ length: COUNT }, () => ({
-    x: (Math.random() - 0.5) * 60,
-    y: Math.random() * 100 - 5,
-    z: (Math.random() - 0.5) * 30,
-    vy: 0.006 + Math.random() * 0.012,
-    rx: Math.random() * Math.PI * 2,
-    rz: Math.random() * Math.PI * 2,
-    phase: Math.random() * Math.PI * 2,
-    scale: 0.08 + Math.random() * 0.08,
-  })), [])
-
-  useFrame((state) => {
-    const t = state.clock.elapsedTime
-    data.forEach((p, i) => {
-      p.y -= p.vy
-      if (p.y < -15) { p.y = 100; p.x = (Math.random() - 0.5) * 60 }
-      dummy.position.set(p.x + Math.sin(t * 0.35 + p.phase) * 0.5, p.y, p.z)
-      dummy.rotation.set(p.rx + t * 0.25, 0, p.rz + t * 0.12)
-      dummy.scale.setScalar(p.scale)
-      dummy.updateMatrix()
-      meshRef.current.setMatrixAt(i, dummy.matrix)
-    })
-    meshRef.current.instanceMatrix.needsUpdate = true
-  })
-
-  return <instancedMesh ref={meshRef} args={[geo, mat, COUNT]} />
-}
-
-// ── Video plane (hero section only) ───────────────────────────────────────────
-function VideoBackground({ scrollRef }: { scrollRef: React.MutableRefObject<number> }) {
-  const [tex, setTex] = useState<THREE.VideoTexture | null>(null)
-  const meshRef = useRef<THREE.Mesh>(null!)
-
-  useEffect(() => {
-    const v = document.createElement('video')
-    v.src = '/hero.mp4'
-    v.autoplay = true
-    v.muted = true
-    v.loop = true
-    v.playsInline = true
-    v.play().catch(() => {})
-    ;(window as any).__videoEl = v
-    const texture = new THREE.VideoTexture(v)
-    setTex(texture)
-    return () => { v.pause(); v.src = ''; texture.dispose() }
-  }, [])
-
-  useFrame(() => {
-    if (!meshRef.current) return
-    const mat = meshRef.current.material as THREE.MeshBasicMaterial
-    mat.opacity = Math.max(0, 1 - scrollRef.current * 8)
-  })
-
-  if (!tex) return null
-  return (
-    <mesh ref={meshRef} position={[0, 0, -8]}>
-      <planeGeometry args={[24, 14]} />
-      <meshBasicMaterial map={tex} transparent opacity={1} />
-    </mesh>
-  )
-}
-
-// ── Hero scene: rotating particle sphere (Y = 0) ───────────────────────────────
+// ── Hero scene: Abstract Geometry ──────────────────────────────────────────────
 function HeroScene({ scrollRef }: { scrollRef: React.MutableRefObject<number> }) {
   const ref = useRef<THREE.Points>(null!)
   const positions = useMemo(() => {
-    const arr = new Float32Array(2800 * 3)
-    for (let i = 0; i < 2800; i++) {
+    const arr = new Float32Array(3000 * 3)
+    for (let i = 0; i < 3000; i++) {
       const theta = Math.random() * Math.PI * 2
       const phi = Math.acos(2 * Math.random() - 1)
-      const r = 2.6 + Math.random() * 0.7
+      const r = 2.4 + Math.random() * 0.8
       arr[i * 3]     = r * Math.sin(phi) * Math.cos(theta)
       arr[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta)
       arr[i * 3 + 2] = r * Math.cos(phi)
@@ -129,23 +59,23 @@ function HeroScene({ scrollRef }: { scrollRef: React.MutableRefObject<number> })
   useFrame((state) => {
     const t = state.clock.elapsedTime
     const { x, y } = state.pointer
-    ref.current.rotation.y = THREE.MathUtils.lerp(ref.current.rotation.y, t * 0.07 + x * 0.35, 0.05)
-    ref.current.rotation.x = THREE.MathUtils.lerp(ref.current.rotation.x, Math.sin(t * 0.035) * 0.2 - y * 0.35, 0.05)
+    ref.current.rotation.y = THREE.MathUtils.lerp(ref.current.rotation.y, t * 0.05 + x * 0.2, 0.05)
+    ref.current.rotation.x = THREE.MathUtils.lerp(ref.current.rotation.x, Math.sin(t * 0.035) * 0.2 - y * 0.2, 0.05)
     ;(ref.current.material as THREE.PointsMaterial).opacity =
-      Math.max(0, 1 - scrollRef.current * 12) * 0.65
+      Math.max(0, 1 - scrollRef.current * 12) * 0.4
   })
 
   return (
     <group position={[0, 0, 0]}>
       <Points ref={ref} positions={positions} stride={3} frustumCulled={false}>
-        <PointMaterial transparent color="#e8729a" size={0.02} sizeAttenuation depthWrite={false} opacity={0.65} />
+        <PointMaterial transparent color="#1c1c1e" size={0.015} sizeAttenuation depthWrite={false} opacity={0.5} />
       </Points>
-      <pointLight color="#e8729a" intensity={3} distance={12} />
+      <pointLight color="#1c1c1e" intensity={2} distance={12} />
     </group>
   )
 }
 
-// ── About scene: floating wireframe geometries (Y = -10) ──────────────────────
+// ── About scene: Abstract Wireframes ────────────────────────────────────────────
 function WireShape({
   position, geometry, color, speed, floatIntensity,
 }: {
@@ -165,7 +95,7 @@ function WireShape({
     <Float speed={speed} floatIntensity={floatIntensity} rotationIntensity={0}>
       <mesh ref={ref} position={position}>
         {geometry}
-        <meshStandardMaterial color={color} wireframe transparent opacity={0.65} />
+        <meshStandardMaterial color={color} wireframe transparent opacity={0.2} />
       </mesh>
     </Float>
   )
@@ -174,25 +104,23 @@ function WireShape({
 function AboutScene() {
   return (
     <group position={[0, -10, 0]}>
-      <WireShape position={[3.8, 0.8, -2]} geometry={<dodecahedronGeometry args={[1.9, 0]} />} color="#e8729a" speed={1.4} floatIntensity={0.6} />
-      <WireShape position={[-3.8, -0.8, -1]} geometry={<torusGeometry args={[2, 0.4, 16, 48]} />} color="#ffd0e0" speed={1.0} floatIntensity={0.8} />
-      <WireShape position={[0.5, -2.8, -3]} geometry={<icosahedronGeometry args={[1.4, 1]} />} color="#c0487a" speed={1.8} floatIntensity={0.4} />
-      <WireShape position={[-1.5, 2, -1.5]} geometry={<octahedronGeometry args={[1.2, 0]} />} color="#ffd0e0" speed={1.2} floatIntensity={0.5} />
-      <pointLight color="#e8729a" intensity={2.5} distance={14} />
+      <WireShape position={[3.8, 0.8, -2]} geometry={<dodecahedronGeometry args={[1.9, 0]} />} color="#1c1c1e" speed={1.0} floatIntensity={0.6} />
+      <WireShape position={[-3.8, -0.8, -1]} geometry={<icosahedronGeometry args={[2, 0]} />} color="#3a3a3c" speed={0.8} floatIntensity={0.8} />
+      <WireShape position={[0.5, -2.8, -3]} geometry={<icosahedronGeometry args={[1.4, 0]} />} color="#5a5a5c" speed={1.2} floatIntensity={0.4} />
+      <WireShape position={[-1.5, 2, -1.5]} geometry={<octahedronGeometry args={[1.2, 0]} />} color="#2c2c2e" speed={0.9} floatIntensity={0.5} />
+      <pointLight color="#1c1c1e" intensity={1} distance={14} />
     </group>
   )
 }
 
-// ── Skills section moved to 2D Marquee ───────────────────────────────────────
-
-// ── Projects scene: abstract wireframe sculptures (Y = -34) ───────────────────
+// ── Projects scene: Stark abstract forms ────────────────────────────────────────
 function ProjectsScene() {
   const shapes: { pos: [number, number, number]; color: string; speed: number }[] = [
-    { pos: [-3.5, 1.5, -2],  color: '#e8729a', speed: 1.2 },
-    { pos: [3.5,  1,   -1],  color: '#ffd0e0', speed: 0.9 },
-    { pos: [0,   -1.5, -3],  color: '#c0487a', speed: 1.5 },
-    { pos: [-4,  -1.5, -0.5],color: '#e8729a', speed: 1.1 },
-    { pos: [4,   -2,   -2],  color: '#ffd0e0', speed: 0.8 },
+    { pos: [-3.5, 1.5, -2],  color: '#1c1c1e', speed: 0.8 },
+    { pos: [3.5,  1,   -1],  color: '#2c2c2e', speed: 0.6 },
+    { pos: [0,   -1.5, -3],  color: '#3a3a3c', speed: 1.0 },
+    { pos: [-4,  -1.5, -0.5],color: '#1c1c1e', speed: 0.7 },
+    { pos: [4,   -2,   -2],  color: '#2c2c2e', speed: 0.5 },
   ]
 
   return (
@@ -203,32 +131,32 @@ function ProjectsScene() {
           position={pos}
           color={color}
           speed={speed}
-          floatIntensity={0.4 + (i % 3) * 0.15}
+          floatIntensity={0.3 + (i % 3) * 0.15}
           geometry={
-            i === 0 ? <torusKnotGeometry args={[0.9, 0.3, 128, 16]} /> :
+            i === 0 ? <boxGeometry args={[1.5, 1.5, 1.5]} /> :
             i === 1 ? <octahedronGeometry args={[1.5, 0]} /> :
-            i === 2 ? <torusKnotGeometry args={[0.7, 0.25, 100, 16, 3, 5]} /> :
-            i === 3 ? <dodecahedronGeometry args={[1.2, 0]} /> :
-                      <torusGeometry args={[1.2, 0.35, 16, 32]} />
+            i === 2 ? <dodecahedronGeometry args={[1.2, 0]} /> :
+            i === 3 ? <icosahedronGeometry args={[1.2, 0]} /> :
+                      <boxGeometry args={[1.2, 1.2, 1.2]} />
           }
         />
       ))}
-      <pointLight color="#e8729a" intensity={3.5} distance={20} />
+      <pointLight color="#1c1c1e" intensity={1.5} distance={20} />
     </group>
   )
 }
 
-// ── Experience scene: 3D timeline (Y = -46) ───────────────────────────────────
+// ── Experience scene: Minimal Orbital Rings ───────────────────────────────────
 function OrbitalRing({ y, radius, index }: { y: number; radius: number; index: number }) {
   const ref = useRef<THREE.Mesh>(null!)
   useFrame((s) => {
-    ref.current.rotation.z = s.clock.elapsedTime * 0.4 + index * 1.2
-    ref.current.rotation.x = Math.PI / 2 + Math.sin(s.clock.elapsedTime * 0.2 + index) * 0.3
+    ref.current.rotation.z = s.clock.elapsedTime * 0.2 + index * 1.2
+    ref.current.rotation.x = Math.PI / 2 + Math.sin(s.clock.elapsedTime * 0.1 + index) * 0.2
   })
   return (
     <mesh ref={ref} position={[0, y, 0]}>
-      <torusGeometry args={[radius, 0.012, 8, 48]} />
-      <meshBasicMaterial color="#ffd0e0" transparent opacity={0.22} />
+      <torusGeometry args={[radius, 0.005, 8, 48]} />
+      <meshBasicMaterial color="#1c1c1e" transparent opacity={0.25} />
     </mesh>
   )
 }
@@ -238,69 +166,35 @@ function ExperienceScene() {
   return (
     <group position={[0, -46, 0]}>
       <mesh position={[0, 0.5, 0]}>
-        <cylinderGeometry args={[0.022, 0.022, 8, 8]} />
-        <meshStandardMaterial color="#e8729a" emissive="#e8729a" emissiveIntensity={0.8} />
+        <cylinderGeometry args={[0.01, 0.01, 8, 8]} />
+        <meshStandardMaterial color="#1c1c1e" emissive="#1c1c1e" emissiveIntensity={0.2} />
       </mesh>
       {milestones.map((y, i) => (
-        <Float key={i} floatIntensity={0.18} speed={1.4}>
+        <Float key={i} floatIntensity={0.1} speed={1}>
           <mesh position={[0, y, 0]}>
-            <sphereGeometry args={[0.14, 16, 16]} />
-            <meshStandardMaterial color="#e8729a" emissive="#e8729a" emissiveIntensity={1.8} />
+            <sphereGeometry args={[0.08, 16, 16]} />
+            <meshStandardMaterial color="#1c1c1e" emissive="#1c1c1e" emissiveIntensity={0.4} />
           </mesh>
         </Float>
       ))}
       {milestones.map((y, i) => (
-        <OrbitalRing key={i} y={y} radius={0.5 + i * 0.15} index={i} />
+        <OrbitalRing key={i} y={y} radius={0.8 + i * 0.2} index={i} />
       ))}
-      <pointLight color="#e8729a" intensity={2.5} distance={15} />
+      <pointLight color="#1c1c1e" intensity={1.5} distance={15} />
     </group>
   )
 }
 
-// ── Video plane (contact section only) ─────────────────────────────────────────
-function ContactVideoBackground({ scrollRef }: { scrollRef: React.MutableRefObject<number> }) {
-  const [tex, setTex] = useState<THREE.VideoTexture | null>(null)
-  const meshRef = useRef<THREE.Mesh>(null!)
-
-  useEffect(() => {
-    const v = document.createElement('video')
-    v.src = '/second.mp4'
-    v.autoplay = true
-    v.muted = true
-    v.loop = true
-    v.playsInline = true
-    v.play().catch(() => {})
-    const texture = new THREE.VideoTexture(v)
-    setTex(texture)
-    return () => { v.pause(); v.src = ''; texture.dispose() }
-  }, [])
-
-  useFrame(() => {
-    if (!meshRef.current) return
-    const mat = meshRef.current.material as THREE.MeshBasicMaterial
-    // Fade in from scroll progress 0.65 to 1.0
-    mat.opacity = Math.max(0, Math.min(1, (scrollRef.current - 0.65) * 3))
-  })
-
-  if (!tex) return null
-  return (
-    <mesh ref={meshRef} position={[0, -61, -8]}>
-      <planeGeometry args={[32, 18]} />
-      <meshBasicMaterial map={tex} transparent opacity={0} />
-    </mesh>
-  )
-}
-
-// ── Contact scene: pulsing core + orbiting particles (Y = -58) ───────────────
+// ── Contact scene: Minimal Pulsing Core ───────────────────────────────────────
 function ContactScene() {
   const orbitRef = useRef<THREE.Group>(null!)
   const coreRef  = useRef<THREE.Mesh>(null!)
 
   const orbitPositions = useMemo<[number, number, number][]>(() =>
-    Array.from({ length: 220 }, (_, i) => {
-      const theta = (i / 220) * Math.PI * 2
-      const phi   = Math.acos(2 * (i / 220) - 1)
-      const r     = 1.8 + Math.sin(i * 0.45) * 0.55
+    Array.from({ length: 150 }, (_, i) => {
+      const theta = (i / 150) * Math.PI * 2
+      const phi   = Math.acos(2 * (i / 150) - 1)
+      const r     = 2.0 + Math.sin(i * 0.45) * 0.3
       return [
         r * Math.sin(phi) * Math.cos(theta),
         r * Math.sin(phi) * Math.sin(theta),
@@ -312,29 +206,28 @@ function ContactScene() {
     const t = state.clock.elapsedTime
     const { x, y } = state.pointer
     
-    // Rotate dynamically with time + mouse tilt
-    orbitRef.current.rotation.y = THREE.MathUtils.lerp(orbitRef.current.rotation.y, t * 0.18 + x * 0.4, 0.05)
-    orbitRef.current.rotation.x = THREE.MathUtils.lerp(orbitRef.current.rotation.x, Math.sin(t * 0.28) * 0.5 - y * 0.4, 0.05)
+    orbitRef.current.rotation.y = THREE.MathUtils.lerp(orbitRef.current.rotation.y, t * 0.1 + x * 0.2, 0.05)
+    orbitRef.current.rotation.x = THREE.MathUtils.lerp(orbitRef.current.rotation.x, Math.sin(t * 0.15) * 0.3 - y * 0.2, 0.05)
     
-    const pulse = 1 + Math.sin(t * 2) * 0.08
+    const pulse = 1 + Math.sin(t * 1.5) * 0.05
     coreRef.current.scale.setScalar(pulse)
   })
 
   return (
     <group position={[0, -58, 0]}>
       <mesh ref={coreRef}>
-        <sphereGeometry args={[0.45, 32, 32]} />
-        <meshStandardMaterial color="#e8729a" emissive="#e8729a" emissiveIntensity={2.5} />
+        <sphereGeometry args={[0.3, 32, 32]} />
+        <meshStandardMaterial color="#1c1c1e" emissive="#1c1c1e" emissiveIntensity={0.5} />
       </mesh>
       <group ref={orbitRef}>
         {orbitPositions.map((pos, i) => (
           <mesh key={i} position={pos}>
-            <sphereGeometry args={[0.018 + (i % 4) * 0.005, 8, 8]} />
-            <meshBasicMaterial color={i % 3 === 0 ? '#ffd0e0' : '#e8729a'} transparent opacity={0.75} />
+            <sphereGeometry args={[0.015, 8, 8]} />
+            <meshBasicMaterial color={i % 2 === 0 ? '#1c1c1e' : '#3a3a3c'} transparent opacity={0.6} />
           </mesh>
         ))}
       </group>
-      <pointLight color="#e8729a" intensity={8} distance={22} />
+      <pointLight color="#1c1c1e" intensity={4} distance={22} />
     </group>
   )
 }
@@ -355,13 +248,11 @@ function SceneInner() {
 
   return (
     <>
-      <ambientLight intensity={0.15} color="#2a0015" />
+      <ambientLight intensity={0.5} color="#ffffff" />
       <CameraRig scrollRef={scrollRef} />
-      <Stars />
-      <Petals />
+      <Dust />
       <Suspense fallback={null}>
-        <VideoBackground scrollRef={scrollRef} />
-        <ContactVideoBackground scrollRef={scrollRef} />
+        {/* Videos removed to maintain pure monochrome generative aesthetic */}
       </Suspense>
       <HeroScene scrollRef={scrollRef} />
       <AboutScene />
@@ -378,7 +269,7 @@ export function Scene3D() {
     <Canvas
       camera={{ position: [0, 0, 5], fov: 60 }}
       gl={{ alpha: true, antialias: true }}
-      style={{ width: '100%', height: '100%' }}
+      style={{ width: '100%', height: '100%', background: 'transparent' }}
     >
       <Suspense fallback={null}>
         <SceneInner />
