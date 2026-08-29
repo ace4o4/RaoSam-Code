@@ -39,14 +39,14 @@ export function HangingDoodleMarquee() {
 
   return (
     <div 
+      className="solid-bg solid-bg-black"
       style={{ 
         position: 'relative', 
         width: '100%', 
         overflow: 'visible',
-        padding: '1.5rem 0 8rem 0', // Increased bottom padding so the man stays inside the light area
+        padding: '1.5rem 0', 
         borderTop: '3px solid var(--text)',
-        borderBottom: '3px solid var(--text)',
-        background: 'var(--bg)',
+        borderBottom: '3px solid #fff',
         zIndex: 10,
         marginTop: '2rem'
       }}
@@ -61,7 +61,7 @@ export function HangingDoodleMarquee() {
                   fontFamily: 'var(--font-inter)',
                   fontWeight: 800,
                   fontSize: '2.5rem', 
-                  color: 'var(--text)', 
+                  color: '#fff',
                   paddingRight: '1rem',
                   letterSpacing: '0.05em',
                   textTransform: 'uppercase'
@@ -75,7 +75,7 @@ export function HangingDoodleMarquee() {
                 <div 
                   style={{
                     position: 'absolute',
-                    top: '100%', // Hangs right below the text
+                    top: 'calc(100% + 1.5rem)', // Hangs from the bottom border
                     left: '50%',
                     transform: 'translateX(-50%)',
                     pointerEvents: 'none',
@@ -84,7 +84,7 @@ export function HangingDoodleMarquee() {
                 >
                   <svg className="hanging-man" width="80" height="120" viewBox="0 0 60 100" style={{ overflow: 'visible' }}>
                     {/* The wire attachment point to make it look like he's grabbing the border */}
-                    <g stroke="var(--text)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" fill="none">
+                    <g stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" fill="none">
                       {/* Hands grasping the bottom border */}
                       <path d="M 20,-10 L 30,10 L 40,-10" />
                       
@@ -92,10 +92,10 @@ export function HangingDoodleMarquee() {
                       <path d="M 30,10 L 30,35" />
                       
                       {/* Head */}
-                      <circle cx="30" cy="45" r="10" fill="var(--bg)" />
+                      <circle cx="30" cy="45" r="10" fill="#000" />
                       {/* Eyes */}
-                      <circle cx="26" cy="43" r="1.5" fill="var(--text)" stroke="none" />
-                      <circle cx="34" cy="43" r="1.5" fill="var(--text)" stroke="none" />
+                      <circle cx="26" cy="43" r="1.5" fill="#fff" stroke="none" />
+                      <circle cx="34" cy="43" r="1.5" fill="#fff" stroke="none" />
                       {/* Mouth */}
                       <path d="M 27,49 Q 30,52 33,49" />
                       

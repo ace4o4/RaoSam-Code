@@ -62,9 +62,13 @@ body {
 }
 
 /* 3D scroll mode — sections sit over WebGL canvas */
-main section,
-main > div {
+main section:not(.solid-bg),
+main > div:not(.solid-bg) {
   background: transparent !important;
+}
+
+.solid-bg-black {
+  background: #000 !important;
 }
 
 h1, h2, h3, h4, h5, h6 {

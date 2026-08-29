@@ -48,8 +48,8 @@ export function DarkStorySection() {
   return (
     <section
       ref={containerRef}
+      className="solid-bg solid-bg-black"
       style={{
-        backgroundColor: '#000',
         color: '#fff',
         padding: '6rem clamp(1.5rem, 6vw, 4rem)',
         position: 'relative',
