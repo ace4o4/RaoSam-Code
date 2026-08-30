@@ -50,7 +50,7 @@ export function Skills() {
       id="skills"
       ref={ref}
       style={{
-        padding: 'clamp(8rem, 15vw, 12rem) clamp(1.5rem, 6vw, 4rem)',
+        padding: 'clamp(3rem, 5vw, 6rem) clamp(1.5rem, 6vw, 4rem)', // Reduced vertical padding to cut white space
         maxWidth: '1400px',
         margin: '0 auto',
         minHeight: '100vh',

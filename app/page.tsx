@@ -11,6 +11,7 @@ import { Scene3DClient } from '@/components/Scene3DClient'
 import { CloudDivider } from '@/components/CloudDivider'
 import { Storyline } from '@/components/Storyline'
 import { DarkStorySection } from '@/components/DarkStorySection'
+import { DiagonalMarqueeTransition } from '@/components/DiagonalMarqueeTransition'
 import { fetchGithubProjects } from '@/lib/github'
 
 export default async function Home() {
@@ -41,7 +42,7 @@ export default async function Home() {
         <Hero />
         <DarkStorySection />
         <About />
-        <CloudDivider />
+        <DiagonalMarqueeTransition />
         <Skills />
         <CloudDivider />
         <ProjectsClient repos={repos} />
