@@ -2,7 +2,7 @@
 
 import { useRef, useMemo, useEffect, Suspense } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
-import { Points, PointMaterial, Float } from '@react-three/drei'
+import { Points, PointMaterial, Float, Edges } from '@react-three/drei'
 import * as THREE from 'three'
 
 // ── Camera ─────────────────────────────────────────────────────────────────────
@@ -95,7 +95,8 @@ function WireShape({
     <Float speed={speed} floatIntensity={floatIntensity} rotationIntensity={0}>
       <mesh ref={ref} position={position}>
         {geometry}
-        <meshStandardMaterial color={color} wireframe transparent opacity={0.2} />
+        <meshBasicMaterial color={color} />
+        <Edges color="#000000" />
       </mesh>
     </Float>
   )
@@ -104,11 +105,11 @@ function WireShape({
 function AboutScene() {
   return (
     <group position={[0, -10, 0]}>
-      <WireShape position={[3.8, 0.8, -2]} geometry={<dodecahedronGeometry args={[1.9, 0]} />} color="#1c1c1e" speed={1.0} floatIntensity={0.6} />
-      <WireShape position={[-3.8, -0.8, -1]} geometry={<icosahedronGeometry args={[2, 0]} />} color="#3a3a3c" speed={0.8} floatIntensity={0.8} />
-      <WireShape position={[0.5, -2.8, -3]} geometry={<icosahedronGeometry args={[1.4, 0]} />} color="#5a5a5c" speed={1.2} floatIntensity={0.4} />
-      <WireShape position={[-1.5, 2, -1.5]} geometry={<octahedronGeometry args={[1.2, 0]} />} color="#2c2c2e" speed={0.9} floatIntensity={0.5} />
-      <pointLight color="#1c1c1e" intensity={1} distance={14} />
+      <WireShape position={[3.8, 0.8, -2]} geometry={<dodecahedronGeometry args={[1.9, 0]} />} color="#ffffff" speed={1.0} floatIntensity={0.6} />
+      <WireShape position={[-3.8, -0.8, -1]} geometry={<icosahedronGeometry args={[2, 0]} />} color="#FDE047" speed={0.8} floatIntensity={0.8} />
+      <WireShape position={[0.5, -2.8, -3]} geometry={<icosahedronGeometry args={[1.4, 0]} />} color="#ffffff" speed={1.2} floatIntensity={0.4} />
+      <WireShape position={[-1.5, 2, -1.5]} geometry={<octahedronGeometry args={[1.2, 0]} />} color="#ff3b30" speed={0.9} floatIntensity={0.5} />
+      <pointLight color="#ffffff" intensity={1} distance={14} />
     </group>
   )
 }
@@ -116,11 +117,11 @@ function AboutScene() {
 // ── Projects scene: Stark abstract forms ────────────────────────────────────────
 function ProjectsScene() {
   const shapes: { pos: [number, number, number]; color: string; speed: number }[] = [
-    { pos: [-3.5, 1.5, -2],  color: '#1c1c1e', speed: 0.8 },
-    { pos: [3.5,  1,   -1],  color: '#2c2c2e', speed: 0.6 },
-    { pos: [0,   -1.5, -3],  color: '#3a3a3c', speed: 1.0 },
-    { pos: [-4,  -1.5, -0.5],color: '#1c1c1e', speed: 0.7 },
-    { pos: [4,   -2,   -2],  color: '#2c2c2e', speed: 0.5 },
+    { pos: [-3.5, 1.5, -2],  color: '#ffffff', speed: 0.8 },
+    { pos: [3.5,  1,   -1],  color: '#FDE047', speed: 0.6 },
+    { pos: [0,   -1.5, -3],  color: '#ffffff', speed: 1.0 },
+    { pos: [-4,  -1.5, -0.5],color: '#ff3b30', speed: 0.7 },
+    { pos: [4,   -2,   -2],  color: '#ffffff', speed: 0.5 },
   ]
 
   return (
@@ -141,7 +142,7 @@ function ProjectsScene() {
           }
         />
       ))}
-      <pointLight color="#1c1c1e" intensity={1.5} distance={20} />
+      <pointLight color="#ffffff" intensity={1.5} distance={20} />
     </group>
   )
 }
@@ -166,21 +167,22 @@ function ExperienceScene() {
   return (
     <group position={[0, -46, 0]}>
       <mesh position={[0, 0.5, 0]}>
-        <cylinderGeometry args={[0.01, 0.01, 8, 8]} />
-        <meshStandardMaterial color="#1c1c1e" emissive="#1c1c1e" emissiveIntensity={0.2} />
+        <cylinderGeometry args={[0.02, 0.02, 8, 8]} />
+        <meshBasicMaterial color="#000000" />
       </mesh>
       {milestones.map((y, i) => (
         <Float key={i} floatIntensity={0.1} speed={1}>
           <mesh position={[0, y, 0]}>
-            <sphereGeometry args={[0.08, 16, 16]} />
-            <meshStandardMaterial color="#1c1c1e" emissive="#1c1c1e" emissiveIntensity={0.4} />
+            <sphereGeometry args={[0.12, 16, 16]} />
+            <meshBasicMaterial color={i % 2 === 0 ? '#FDE047' : '#ff3b30'} />
+            <Edges color="#000000" />
           </mesh>
         </Float>
       ))}
       {milestones.map((y, i) => (
         <OrbitalRing key={i} y={y} radius={0.8 + i * 0.2} index={i} />
       ))}
-      <pointLight color="#1c1c1e" intensity={1.5} distance={15} />
+      <pointLight color="#ffffff" intensity={1.5} distance={15} />
     </group>
   )
 }
@@ -216,18 +218,19 @@ function ContactScene() {
   return (
     <group position={[0, -58, 0]}>
       <mesh ref={coreRef}>
-        <sphereGeometry args={[0.3, 32, 32]} />
-        <meshStandardMaterial color="#1c1c1e" emissive="#1c1c1e" emissiveIntensity={0.5} />
+        <sphereGeometry args={[0.5, 32, 32]} />
+        <meshBasicMaterial color="#FDE047" />
+        <Edges color="#000000" />
       </mesh>
       <group ref={orbitRef}>
         {orbitPositions.map((pos, i) => (
           <mesh key={i} position={pos}>
-            <sphereGeometry args={[0.015, 8, 8]} />
-            <meshBasicMaterial color={i % 2 === 0 ? '#1c1c1e' : '#3a3a3c'} transparent opacity={0.6} />
+            <sphereGeometry args={[0.02, 8, 8]} />
+            <meshBasicMaterial color={i % 2 === 0 ? '#ff3b30' : '#000000'} />
           </mesh>
         ))}
       </group>
-      <pointLight color="#1c1c1e" intensity={4} distance={22} />
+      <pointLight color="#ffffff" intensity={4} distance={22} />
     </group>
   )
 }

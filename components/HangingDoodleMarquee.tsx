@@ -39,16 +39,13 @@ export function HangingDoodleMarquee() {
 
   return (
     <div 
-      className="solid-bg solid-bg-black"
       style={{ 
         position: 'relative', 
         width: '100%', 
         overflow: 'visible',
         padding: '1.5rem 0', 
-        borderTop: '3px solid var(--text)',
         borderBottom: '3px solid #fff',
         zIndex: 10,
-        marginTop: '2rem'
       }}
     >
       {/* Marquee Text */}
@@ -58,9 +55,9 @@ export function HangingDoodleMarquee() {
             <div key={i} style={{ display: 'flex', alignItems: 'center', position: 'relative' }}>
               <span 
                 style={{ 
-                  fontFamily: 'var(--font-inter)',
-                  fontWeight: 800,
-                  fontSize: '2.5rem', 
+                  fontFamily: 'var(--display-font)',
+                  fontWeight: 400,
+                  fontSize: '4rem', 
                   color: '#fff',
                   paddingRight: '1rem',
                   letterSpacing: '0.05em',

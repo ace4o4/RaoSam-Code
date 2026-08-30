@@ -42,25 +42,18 @@ export function CloudDivider() {
       <svg 
         className="cloud-svg"
         style={{
-          width: 'min(200px, 60vw)',
+          width: '80vw',
           height: 'auto',
-          stroke: 'var(--text-muted)',
+          stroke: 'var(--text)',
           fill: 'none',
-          strokeWidth: '2',
+          strokeWidth: '6',
           strokeLinecap: 'round',
           strokeLinejoin: 'round'
         }}
-        viewBox="0 0 200 100"
+        viewBox="0 0 500 100"
       >
-        {/* Hand-drawn scribble cloud path */}
-        <path d="M 50,60 
-                 C 40,60 30,50 35,35 
-                 C 30,20 50,15 65,25 
-                 C 75,5 110,5 125,25 
-                 C 145,15 170,25 160,45 
-                 C 180,50 170,70 150,65 
-                 C 140,80 110,80 100,65 
-                 C 80,75 60,75 50,60 Z" />
+        {/* Chaotic scribble divider */}
+        <path d="M 0,50 Q 25,10 50,50 T 100,50 T 150,50 T 200,50 T 250,50 T 300,50 T 350,50 T 400,50 T 450,50 T 500,50" />
       </svg>
     </div>
   )

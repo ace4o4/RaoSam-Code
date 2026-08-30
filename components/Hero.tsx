@@ -59,44 +59,57 @@ export function Hero() {
         position: 'relative',
         padding: '0 1.5rem',
         textAlign: 'center',
+        overflow: 'hidden',
       }}
     >
-      <div className="hero-content" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+      <div className="hero-content" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', position: 'relative', zIndex: 10 }}>
+        
+        {/* Floating background doodles for chaotic vibe */}
+        <DoodleDecoration type="eye" className="hero-reveal" style={{ width: '80px', height: '80px', position: 'absolute', top: '-10%', left: '-20%', transform: 'rotate(-15deg)' }} />
+        <DoodleDecoration type="burst" className="hero-reveal" style={{ width: '100px', height: '100px', position: 'absolute', top: '10%', right: '-25%', color: 'var(--accent)' }} />
+        <DoodleDecoration type="smiley" className="hero-reveal" style={{ width: '100px', height: '100px', position: 'absolute', top: '30%', left: '-30%', color: 'var(--text)' }} />
+        <DoodleDecoration type="cool-cat" className="hero-reveal" style={{ width: '150px', height: '150px', position: 'absolute', bottom: '-20%', right: '-35%', color: 'var(--text)', transform: 'rotate(10deg)' }} />
+        <DoodleDecoration type="sparkle" className="hero-reveal" style={{ width: '60px', height: '60px', position: 'absolute', top: '-15%', right: '15%', color: 'var(--accent-alt)' }} />
+        
         <p
           className="hero-reveal section-label doodle-font"
-          style={{ marginBottom: '2rem', fontSize: '1.25rem', letterSpacing: '0.1em', textTransform: 'none', color: 'var(--accent)' }}
+          style={{ marginBottom: '2rem', fontSize: '1.5rem', letterSpacing: '0.05em', textTransform: 'none', color: 'var(--accent-alt)', fontWeight: 'bold' }}
         >
-          Chapter I — The Beginning
+          Hey! Welcome to the mind of
         </p>
 
         <h1
-          className="hero-reveal story-text"
+          className="hero-reveal"
           style={{
-            marginBottom: '1.5rem',
-            maxWidth: '1000px',
+            marginBottom: '1rem',
+            maxWidth: '1200px',
             color: 'var(--text)',
-            position: 'relative'
+            position: 'relative',
+            fontFamily: 'var(--display-font)',
+            fontSize: 'clamp(4rem, 12vw, 10rem)',
+            lineHeight: 0.9,
+            textTransform: 'uppercase',
+            letterSpacing: '-0.02em',
           }}
         >
-          Crafting <span style={{ color: 'var(--text-muted)' }}>experiences</span><br />
-          that tell a <span style={{ fontStyle: 'italic', position: 'relative' }}>
-            story
-            <DoodleDecoration type="underline" style={{ width: '80px', left: '-5px', bottom: '-20px' }} />
-          </span>.
+          SATYAM <br/>
+          <span style={{ color: 'var(--accent)', position: 'relative', display: 'inline-block' }}>
+            YADAV
+            <DoodleDecoration type="underline" style={{ width: '110%', height: '40px', position: 'absolute', bottom: '-15px', left: '-5%', zIndex: -1, color: 'var(--text)' }} />
+          </span>
         </h1>
 
         <p
-          className="hero-reveal"
+          className="hero-reveal doodle-font"
           style={{
-            fontFamily: 'var(--font-inter)',
-            fontSize: 'clamp(1rem, 1.5vw, 1.25rem)',
+            fontSize: 'clamp(1.5rem, 3vw, 2.5rem)',
             color: 'var(--text-muted)',
-            maxWidth: '600px',
-            margin: '0 auto 3rem',
-            lineHeight: 1.6,
+            maxWidth: '800px',
+            margin: '1rem auto 3rem',
+            lineHeight: 1.2,
           }}
         >
-          I'm Satyam Yadav. An engineer and designer building minimal, high-performance digital spaces.
+          Developer & Designer creating bold, <span style={{ color: 'var(--text)' }}>rule-breaking</span> digital experiences.
         </p>
 
         <div className="hero-reveal" style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
@@ -105,17 +118,21 @@ export function Hero() {
               href="#about"
               style={{
                 display: 'inline-flex', alignItems: 'center', gap: '0.5rem',
-                padding: '1rem 2.5rem', background: 'var(--text)',
-                color: 'var(--bg)', borderRadius: '100px', textDecoration: 'none',
-                fontFamily: 'var(--font-mono)', fontSize: '0.75rem',
-                letterSpacing: '0.15em', textTransform: 'uppercase', fontWeight: 500,
-                transition: 'transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background 0.4s', cursor: 'none',
+                padding: '1.25rem 3rem', background: 'var(--text)',
+                color: 'var(--bg)', borderRadius: '255px 15px 225px 15px/15px 225px 15px 255px', textDecoration: 'none',
+                fontFamily: 'var(--display-font)', fontSize: '1.5rem',
+                letterSpacing: '0.05em', textTransform: 'uppercase',
+                transition: 'transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s', cursor: 'none',
+                border: '3px solid var(--text)',
+                boxShadow: '6px 6px 0px var(--accent)'
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.background = '#e0e0e0'
+                e.currentTarget.style.transform = 'translateY(-4px)'
+                e.currentTarget.style.boxShadow = '10px 10px 0px var(--accent-alt)'
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.background = 'var(--text)'
+                e.currentTarget.style.transform = 'translateY(0)'
+                e.currentTarget.style.boxShadow = '6px 6px 0px var(--accent)'
               }}
             >
               Read On
@@ -123,8 +140,8 @@ export function Hero() {
           </Magnetic>
         </div>
         
-        {/* Replaced static arrow with auto-drawing doodle */}
-        <DoodleDecoration type="arrow" className="hero-reveal" style={{ width: '60px', height: '60px', marginTop: '1rem', position: 'relative' }} />
+        {/* Arrow doodle pointing to social */}
+        <DoodleDecoration type="arrow" className="hero-reveal" style={{ width: '80px', height: '80px', marginTop: '2rem', position: 'relative', transform: 'rotate(90deg)' }} />
       </div>
 
       {/* Social links */}

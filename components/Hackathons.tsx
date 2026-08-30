@@ -5,7 +5,7 @@ import { gsap } from '@/hooks/useGsap'
 import { useScrollReveal } from '@/hooks/useGsap'
 import { IconTrophy, IconMedal, IconAward, IconStar } from './icons'
 import type { FC } from 'react'
-
+import { DoodleDecoration } from './DoodleDecoration'
 
 const HACKATHONS: {
   icon: FC<{ size?: number }>
@@ -18,7 +18,7 @@ const HACKATHONS: {
 }[] = [
   {
     icon: IconTrophy,
-    iconColor: 'hsl(45, 90%, 55%)',
+    iconColor: 'var(--text)',
     placement: '1st Place',
     event: 'HackIndia 2024',
     project: 'AI Resume Parser',
@@ -27,7 +27,7 @@ const HACKATHONS: {
   },
   {
     icon: IconMedal,
-    iconColor: 'hsl(210, 15%, 70%)',
+    iconColor: 'var(--text)',
     placement: '2nd Place',
     event: 'HackTheNorth 2023',
     project: 'DevFlow',
@@ -36,7 +36,7 @@ const HACKATHONS: {
   },
   {
     icon: IconAward,
-    iconColor: 'hsl(28, 70%, 55%)',
+    iconColor: 'var(--text)',
     placement: 'Top 10',
     event: 'ETHGlobal Mumbai',
     project: 'DecentralLend',
@@ -45,7 +45,7 @@ const HACKATHONS: {
   },
   {
     icon: IconStar,
-    iconColor: 'var(--accent)',
+    iconColor: 'var(--text)',
     placement: 'Finalist',
     event: 'MLH Global Hack Week',
     project: '3D Portfolio Engine',
@@ -70,10 +70,10 @@ export function Hackathons() {
         gsap.from(card, {
           opacity: 0,
           y: 50,
-          rotateX: 4,
+          rotateZ: i % 2 === 0 ? -2 : 2,
           duration: 0.8,
           delay: i * 0.1,
-          ease: 'power3.out',
+          ease: 'back.out(1.4)',
           scrollTrigger: {
             trigger: card,
             start: 'top 90%',
@@ -94,24 +94,31 @@ export function Hackathons() {
         padding: 'clamp(5rem, 10vw, 8rem) clamp(1.5rem, 6vw, 4rem)',
         maxWidth: '1400px',
         margin: '0 auto',
+        position: 'relative'
       }}
     >
+      <DoodleDecoration type="star" style={{ width: '60px', height: '60px', position: 'absolute', top: '10%', right: '10%', color: 'var(--accent)' }} />
+
       {/* Header */}
       <div className="reveal" style={{ marginBottom: '3.5rem' }}>
-        <p className="section-label" style={{ marginBottom: '0.75rem' }}>
+        <p className="section-label doodle-font" style={{ marginBottom: '0.75rem', fontSize: '1.25rem', letterSpacing: '0.1em', textTransform: 'none', color: 'var(--accent)' }}>
           05 / Hackathons
         </p>
         <h2
           style={{
-            fontFamily: 'var(--font-parisian)',
-            fontSize: 'clamp(2rem, 4vw, 3rem)',
+            fontFamily: 'var(--display-font)',
+            fontSize: 'clamp(3rem, 6vw, 5rem)',
             fontWeight: 'normal',
-            letterSpacing: '0.05em',
+            letterSpacing: '0.02em',
             textTransform: 'uppercase',
             color: 'var(--text)',
+            lineHeight: 1,
+            position: 'relative',
+            display: 'inline-block'
           }}
         >
           Wins &amp; achievements
+          <DoodleDecoration type="underline" style={{ width: '100%', height: '20px', left: 0, bottom: '-10px', color: 'var(--accent)' }} />
         </h2>
       </div>
 
@@ -120,23 +127,25 @@ export function Hackathons() {
         style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 320px), 1fr))',
-          gap: '1.25rem',
+          gap: '2rem',
         }}
       >
-        {HACKATHONS.map(({ icon: Icon, iconColor, placement, event, project, desc, tech }) => (
+        {HACKATHONS.map(({ icon: Icon, iconColor, placement, event, project, desc, tech }, i) => (
           <div
             key={event}
-            className="hack-card glass-3d glass-3d-hoverable"
+            className={`hack-card doodle-border ${i % 2 === 0 ? 'rotate-1' : 'rotate-2'}`}
             style={{
-              padding: '1.75rem',
-              borderRadius: '1.25rem',
+              padding: '2rem 1.75rem',
               display: 'flex',
               flexDirection: 'column',
-              gap: '0.75rem',
+              gap: '1rem',
               cursor: 'default',
               transformStyle: 'preserve-3d',
+              background: 'var(--bg)',
             }}
           >
+            <div className="masking-tape"></div>
+
             {/* Top */}
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
               <span
@@ -144,26 +153,27 @@ export function Hackathons() {
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  width: '2.25rem',
-                  height: '2.25rem',
-                  borderRadius: '0.6rem',
-                  background: `color-mix(in srgb, ${iconColor} 15%, transparent)`,
+                  width: '3rem',
+                  height: '3rem',
+                  borderRadius: '50%',
+                  background: 'var(--accent)',
                   color: iconColor,
+                  border: '2px solid var(--text)',
                   flexShrink: 0,
+                  transform: 'rotate(-5deg)'
                 }}
               >
-                <Icon size={18} />
+                <Icon size={24} />
               </span>
               <span
+                className="doodle-font"
                 style={{
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: '0.62rem',
-                  letterSpacing: '0.12em',
-                  textTransform: 'uppercase',
-                  color: 'var(--accent)',
-                  padding: '0.25rem 0.75rem',
-                  border: '1px solid var(--accent-dim)',
-                  borderRadius: '100px',
+                  fontSize: '1.2rem',
+                  color: 'var(--text)',
+                  padding: '0.25rem 1rem',
+                  border: '2px solid var(--text)',
+                  borderRadius: '255px 15px 225px 15px/15px 225px 15px 255px',
+                  background: 'var(--accent-dim)'
                 }}
               >
                 {placement}
@@ -184,12 +194,14 @@ export function Hackathons() {
                 {event}
               </p>
               <h3
+                className="doodle-font"
                 style={{
-                  fontFamily: 'var(--font-parisian)',
-                  fontSize: '1.2rem',
-                  fontWeight: 'normal',
-                  letterSpacing: '0.05em',
+                  fontSize: '1.8rem',
+                  fontWeight: 'bold',
+                  letterSpacing: '0.02em',
                   color: 'var(--text)',
+                  lineHeight: 1.1,
+                  marginBottom: '0.5rem'
                 }}
               >
                 {project}
@@ -199,8 +211,8 @@ export function Hackathons() {
             <p
               style={{
                 color: 'var(--text-muted)',
-                fontSize: '0.875rem',
-                lineHeight: 1.7,
+                fontSize: '0.95rem',
+                lineHeight: 1.6,
                 flex: 1,
               }}
             >
@@ -208,18 +220,17 @@ export function Hackathons() {
             </p>
 
             {/* Tech tags */}
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginTop: '0.5rem' }}>
               {tech.map((t) => (
                 <span
                   key={t}
+                  className="doodle-font"
                   style={{
-                    fontFamily: 'var(--font-mono)',
-                    fontSize: '0.6rem',
-                    letterSpacing: '0.05em',
-                    color: 'var(--text-muted)',
-                    padding: '0.2rem 0.6rem',
-                    border: '1px solid var(--border)',
-                    borderRadius: '100px',
+                    fontSize: '1rem',
+                    color: 'var(--text)',
+                    padding: '0.1rem 0.6rem',
+                    border: '1px solid var(--text)',
+                    borderRadius: '255px 15px 225px 15px/15px 225px 15px 255px',
                   }}
                 >
                   {t}

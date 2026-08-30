@@ -61,8 +61,8 @@ export function Cursor() {
 
   return (
     <>
-      <div ref={dotRef} className="cursor-dot" style={{ background: 'hsl(338, 75%, 68%)' }} />
-      <div ref={ringRef} className="cursor-ring" style={{ borderColor: 'hsl(338, 75%, 68%)' }} />
+      <div ref={dotRef} className="cursor-dot" />
+      <div ref={ringRef} className="cursor-ring" />
     </>
   )
 }

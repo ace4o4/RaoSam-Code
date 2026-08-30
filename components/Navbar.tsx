@@ -50,42 +50,46 @@ export function Navbar() {
         }}
       >
         <nav
-          className="glass-3d"
           style={{
             display: 'flex',
             alignItems: 'center',
             gap: '1.5rem',
-            borderRadius: '100px',
+            borderRadius: '255px 15px 225px 15px/15px 225px 15px 255px',
             padding: '0.4rem 0.4rem 0.4rem 1.5rem',
+            background: 'var(--bg)',
+            border: '3px solid var(--border)',
+            boxShadow: scrolled ? '6px 6px 0px var(--accent)' : '6px 6px 0px var(--border)',
+            transition: 'box-shadow 0.3s ease',
           }}
         >
           <Link
             href="/"
             style={{
-              fontFamily: 'var(--font-parisian)',
-              fontSize: '1.25rem',
+              fontFamily: 'var(--display-font)',
+              fontSize: '1.5rem',
               fontWeight: 'normal',
               textTransform: 'uppercase',
-              letterSpacing: '0.05em',
+              letterSpacing: '0.02em',
               color: 'var(--text)',
               textDecoration: 'none',
-              whiteSpace: 'nowrap'
+              whiteSpace: 'nowrap',
+              lineHeight: 1,
+              paddingTop: '4px'
             }}
           >
             Satyam Yadav
           </Link>
           
-          <div className="nav-divider" style={{ width: '1px', height: '1.2rem', background: 'rgba(253,240,244,0.1)' }} />
+          <div className="nav-divider" style={{ width: '2px', height: '1.5rem', background: 'var(--border)' }} />
 
           <ul className="nav-links" style={{ display: 'flex', gap: '1.5rem', listStyle: 'none', margin: 0, padding: 0 }}>
             {NAV_LINKS.map(({ label, href }) => (
               <li key={href}>
                 <a
                   href={href}
+                  className="doodle-font"
                   style={{
-                    fontFamily: 'var(--font-mono)',
-                    fontSize: '0.7rem',
-                    letterSpacing: '0.05em',
+                    fontSize: '1.2rem',
                     color: 'var(--text-muted)',
                     textDecoration: 'none',
                     transition: 'color 0.2s',
@@ -101,7 +105,7 @@ export function Navbar() {
             ))}
           </ul>
 
-          <div className="nav-divider" style={{ width: '1px', height: '1.2rem', background: 'rgba(253,240,244,0.1)' }} />
+          <div className="nav-divider" style={{ width: '2px', height: '1.5rem', background: 'var(--border)' }} />
 
           <div className="nav-actions" style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
             {mounted && (
@@ -109,12 +113,12 @@ export function Navbar() {
                 onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
                 style={{
                   background: 'none', border: 'none', cursor: 'none',
-                  color: 'var(--text-muted)', fontSize: '1rem',
+                  color: 'var(--text)', fontSize: '1.2rem',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  padding: '0.5rem', transition: 'color 0.2s',
+                  padding: '0.5rem', transition: 'transform 0.2s',
                 }}
-                onMouseEnter={(e) => { e.currentTarget.style.color = 'var(--text)' }}
-                onMouseLeave={(e) => { e.currentTarget.style.color = 'var(--text-muted)' }}
+                onMouseEnter={(e) => { e.currentTarget.style.transform = 'scale(1.2) rotate(15deg)' }}
+                onMouseLeave={(e) => { e.currentTarget.style.transform = 'scale(1) rotate(0deg)' }}
                 aria-label="Toggle Theme"
               >
                 {theme === 'dark' ? '☀️' : '🌙'}
@@ -123,63 +127,66 @@ export function Navbar() {
             <a
               href="/resume.pdf"
               download
+              className="doodle-font"
               style={{
                 display: 'flex', alignItems: 'center', gap: '0.4rem',
-                fontFamily: 'var(--font-mono)', fontSize: '0.7rem',
-                letterSpacing: '0.05em', color: 'var(--text-muted)',
-                textDecoration: 'none', padding: '0.5rem 1rem',
-                border: '1px solid rgba(253,240,244,0.15)', borderRadius: '100px',
-                transition: 'all 0.2s', cursor: 'none', whiteSpace: 'nowrap'
+                fontSize: '1.1rem', color: 'var(--text)',
+                textDecoration: 'none', padding: '0.3rem 0.8rem',
+                border: '2px solid var(--border)', borderRadius: '255px 15px 225px 15px/15px 225px 15px 255px',
+                transition: 'all 0.2s', cursor: 'none', whiteSpace: 'nowrap',
+                background: 'transparent'
               }}
-              onMouseEnter={(e) => { e.currentTarget.style.borderColor = 'rgba(253,240,244,0.4)'; e.currentTarget.style.color = 'var(--text)' }}
-              onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'rgba(253,240,244,0.15)'; e.currentTarget.style.color = 'var(--text-muted)' }}
+              onMouseEnter={(e) => { e.currentTarget.style.background = 'var(--accent)' }}
+              onMouseLeave={(e) => { e.currentTarget.style.background = 'transparent' }}
             >
               <IconDownload size={14} /> CV
             </a>
             <a
               href="#contact"
+              className="doodle-font"
               style={{
                 display: 'flex', alignItems: 'center',
-                fontFamily: 'var(--font-mono)', fontSize: '0.7rem',
-                letterSpacing: '0.05em', color: 'var(--text)',
-                textDecoration: 'none', padding: '0.5rem 1.25rem',
-                border: '1px solid rgba(253,240,244,0.15)',
-                borderRadius: '100px', transition: 'all 0.2s', cursor: 'none',
+                fontSize: '1.1rem', color: 'var(--bg)',
+                textDecoration: 'none', padding: '0.3rem 1rem',
+                border: '2px solid var(--border)',
+                background: 'var(--text)',
+                borderRadius: '255px 15px 225px 15px/15px 225px 15px 255px',
+                transition: 'all 0.2s', cursor: 'none',
                 whiteSpace: 'nowrap'
               }}
               onMouseEnter={(e) => { 
-                e.currentTarget.style.background = 'rgba(253,240,244,0.1)'
-                e.currentTarget.style.borderColor = 'rgba(253,240,244,0.3)'
+                e.currentTarget.style.background = 'var(--accent)'
+                e.currentTarget.style.color = 'var(--text)'
               }}
               onMouseLeave={(e) => { 
-                e.currentTarget.style.background = 'transparent'
-                e.currentTarget.style.borderColor = 'rgba(253,240,244,0.15)'
+                e.currentTarget.style.background = 'var(--text)'
+                e.currentTarget.style.color = 'var(--bg)'
               }}
             >
               Hire Me
             </a>
           </div>
 
-          {/* Hamburger — visible only on mobile via CSS */}
+          {/* Hamburger */}
           <button
             className="nav-hamburger"
             onClick={() => setMenuOpen((o) => !o)}
             aria-label="Toggle menu"
             style={{
-              display: 'none', /* shown via CSS on mobile */
+              display: 'none',
               alignItems: 'center',
               justifyContent: 'center',
               width: '36px',
               height: '36px',
               background: 'transparent',
-              border: '1px solid rgba(253,240,244,0.15)',
+              border: '2px solid var(--border)',
               borderRadius: '50%',
               cursor: 'pointer',
               padding: 0,
               flexShrink: 0,
             }}
           >
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="var(--text)" strokeWidth="1.5" strokeLinecap="round">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="var(--text)" strokeWidth="2" strokeLinecap="round">
               {menuOpen ? (
                 <>
                   <line x1="3" y1="3" x2="13" y2="13" />
@@ -205,9 +212,7 @@ export function Navbar() {
             position: 'fixed',
             inset: 0,
             zIndex: 99,
-            background: 'rgba(8, 4, 6, 0.95)',
-            backdropFilter: 'blur(20px)',
-            WebkitBackdropFilter: 'blur(20px)',
+            background: 'var(--bg)',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
@@ -221,30 +226,33 @@ export function Navbar() {
               href={href}
               onClick={() => setMenuOpen(false)}
               style={{
-                fontFamily: 'var(--font-parisian)',
-                fontSize: '2rem',
+                fontFamily: 'var(--display-font)',
+                fontSize: '3rem',
                 fontWeight: 'normal',
                 textTransform: 'uppercase',
-                letterSpacing: '0.05em',
+                letterSpacing: '0.02em',
                 color: 'var(--text)',
                 textDecoration: 'none',
                 transition: 'color 0.2s',
+                WebkitTextStroke: '1px var(--border)'
               }}
+              onMouseEnter={(e) => { e.currentTarget.style.color = 'var(--accent)' }}
+              onMouseLeave={(e) => { e.currentTarget.style.color = 'var(--text)' }}
             >
               {label}
             </a>
           ))}
-          <div style={{ display: 'flex', gap: '1rem', marginTop: '1rem' }}>
+          <div style={{ display: 'flex', gap: '1rem', marginTop: '2rem' }}>
             <a
               href="/resume.pdf"
               download
               onClick={() => setMenuOpen(false)}
+              className="doodle-font"
               style={{
                 display: 'flex', alignItems: 'center', gap: '0.4rem',
-                fontFamily: 'var(--font-mono)', fontSize: '0.75rem',
-                letterSpacing: '0.05em', color: 'var(--text-muted)',
-                textDecoration: 'none', padding: '0.6rem 1.25rem',
-                border: '1px solid rgba(253,240,244,0.2)', borderRadius: '100px',
+                fontSize: '1.2rem', color: 'var(--text)',
+                textDecoration: 'none', padding: '0.5rem 1.5rem',
+                border: '2px solid var(--border)', borderRadius: '255px 15px 225px 15px/15px 225px 15px 255px',
               }}
             >
               <IconDownload size={14} /> CV
@@ -252,11 +260,12 @@ export function Navbar() {
             <a
               href="#contact"
               onClick={() => setMenuOpen(false)}
+              className="doodle-font"
               style={{
-                fontFamily: 'var(--font-mono)', fontSize: '0.75rem',
-                letterSpacing: '0.05em', color: '#08040a',
-                textDecoration: 'none', padding: '0.6rem 1.5rem',
-                background: 'var(--accent)', borderRadius: '100px',
+                fontSize: '1.2rem', color: 'var(--bg)',
+                textDecoration: 'none', padding: '0.5rem 1.5rem',
+                background: 'var(--text)', borderRadius: '255px 15px 225px 15px/15px 225px 15px 255px',
+                border: '2px solid var(--border)',
               }}
             >
               Hire Me

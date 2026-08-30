@@ -1,42 +1,42 @@
-@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=Anton&display=swap');
 @import "tailwindcss";
 
 /* ─── Theme Tokens ────────────────────────────────────────────── */
 :root {
-  /* Default to Titanium White (Light Theme) */
-  --bg: #ffffff; /* Titanium white base */
-  --bg-secondary: #f4f5f7; /* Cool silver white */
-  --text: #1c1c1e; /* Deep graphite for text */
-  --text-muted: rgba(28, 28, 30, 0.6);
-  --accent: #2c2c2e; /* Dark titanium accent */
-  --accent-alt: #8e8e93; /* Silver accent */
-  --accent-dim: rgba(28, 28, 30, 0.08);
-  --border: rgba(28, 28, 30, 0.15);
-  --glass: rgba(255, 255, 255, 0.85);
-  --shadow: rgba(28, 28, 30, 0.12);
+  /* FRA! Aesthetic (High contrast black & white with yellow/red accents) */
+  --bg: #ffffff;
+  --bg-secondary: #f4f5f7;
+  --text: #000000;
+  --text-muted: rgba(0, 0, 0, 0.7);
+  --accent: #FDE047; /* Vibrant yellow */
+  --accent-alt: #ff3b30; /* Bright red */
+  --accent-dim: rgba(253, 224, 71, 0.4);
+  --border: #000000; /* Hard black borders */
+  --glass: rgba(255, 255, 255, 0.9);
+  --shadow: 6px 6px 0px rgba(0, 0, 0, 1); /* Hard shadow */
   --doodle-font: 'Caveat', cursive;
+  --display-font: 'Anton', 'Bebas Neue', sans-serif; /* Massive bold font */
   
-  /* Titanium / Silver cinematic gradients */
   --gradient-1: #ffffff;
-  --gradient-2: #f0f2f6;
-  --gradient-3: #e5e7eb;
+  --gradient-2: #f0f0f0;
+  --gradient-3: #e0e0e0;
 }
 
 [data-theme='dark'] {
   --bg: #000000;
-  --bg-secondary: #0a0a0a;
+  --bg-secondary: #111111;
   --text: #ffffff;
-  --text-muted: rgba(255, 255, 255, 0.5);
-  --accent: #ff4d4d; /* Cinematic red/orange */
-  --accent-alt: #4d79ff; /* Cinematic blue */
-  --accent-dim: rgba(255, 255, 255, 0.1);
-  --border: rgba(255, 255, 255, 0.15);
-  --glass: rgba(0, 0, 0, 0.8);
-  --shadow: rgba(0, 0, 0, 0.9);
+  --text-muted: rgba(255, 255, 255, 0.7);
+  --accent: #FDE047; /* Still yellow */
+  --accent-alt: #ff3b30;
+  --accent-dim: rgba(253, 224, 71, 0.2);
+  --border: #ffffff;
+  --glass: rgba(0, 0, 0, 0.9);
+  --shadow: 6px 6px 0px rgba(255, 255, 255, 1);
   
   --gradient-1: #000000;
-  --gradient-2: #1a0b1c;
-  --gradient-3: #0b141c;
+  --gradient-2: #111111;
+  --gradient-3: #222222;
 }
 
 /* ─── Base ────────────────────────────────────────────────────── */
@@ -77,9 +77,12 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 500;
 }
 
-/* Boost text legibility over 3D backgrounds */
-main h1, main h2, main h3, main p, main span {
-  text-shadow: 0 2px 24px rgba(0,0,0,0.8);
+/* Sharp comic-book shadow for headings */
+main h1, main h2 {
+  text-shadow: 2px 2px 0px var(--bg), 6px 6px 0px var(--border);
+}
+main p, main span {
+  text-shadow: none;
 }
 
 ::selection {
@@ -89,9 +92,10 @@ main h1, main h2, main h3, main p, main span {
 
 /* ─── Custom Cursor ───────────────────────────────────────────── */
 .cursor-dot {
-  width: 6px;
-  height: 6px;
-  background: var(--accent);
+  width: 10px;
+  height: 10px;
+  background: var(--accent-alt);
+  border: 2px solid var(--text);
   border-radius: 50%;
   position: fixed;
   top: 0;
@@ -100,13 +104,12 @@ main h1, main h2, main h3, main p, main span {
   z-index: 9999;
   transform: translate(-50%, -50%);
   transition: width 0.2s, height 0.2s, background 0.2s;
-  mix-blend-mode: difference;
 }
 
 .cursor-ring {
-  width: 32px;
-  height: 32px;
-  border: 1px solid var(--text-muted);
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--text);
   border-radius: 50%;
   position: fixed;
   top: 0;
@@ -114,16 +117,20 @@ main h1, main h2, main h3, main p, main span {
   pointer-events: none;
   z-index: 9998;
   transform: translate(-50%, -50%);
-  mix-blend-mode: difference;
-  transition: width 0.3s, height 0.3s, border-color 0.3s, background 0.3s;
+  transition: width 0.3s, height 0.3s, border-color 0.3s, background 0.3s, border-radius 0.3s;
 }
 
 .cursor-ring.hovered {
-  width: 64px;
-  height: 64px;
-  background: var(--accent);
-  border-color: transparent;
-  mix-blend-mode: difference;
+  width: 60px;
+  height: 60px;
+  background: var(--accent-dim);
+  border-color: var(--text);
+  border-style: dashed;
+  animation: spin 4s linear infinite;
+}
+
+@keyframes spin {
+  100% { transform: translate(-50%, -50%) rotate(360deg); }
 }
 
 /* ─── Scrollbar ───────────────────────────────────────────────── */
@@ -294,9 +301,9 @@ main h1, main h2, main h3, main p, main span {
   position: fixed;
   top: 0; left: 0; right: 0; bottom: 0;
   z-index: -2;
-  background: radial-gradient(circle at 15% 50%, var(--gradient-2), transparent 50%),
-              radial-gradient(circle at 85% 30%, var(--gradient-3), transparent 50%);
-  background-color: var(--gradient-1);
-  transition: background 0.8s ease, background-color 0.8s ease;
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--border) 1px, transparent 1px);
+  background-size: 30px 30px;
+  opacity: 0.15;
   pointer-events: none;
 }
