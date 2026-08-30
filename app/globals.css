@@ -307,3 +307,14 @@ main p, main span {
   opacity: 0.15;
   pointer-events: none;
 }
+
+/* ─── Wave Divider Animation ───────────────────────────────────── */
+.wave-divider {
+  animation: wave-flow 15s linear infinite;
+  will-change: transform;
+}
+
+@keyframes wave-flow {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}

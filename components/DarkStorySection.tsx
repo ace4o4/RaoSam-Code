@@ -29,17 +29,7 @@ export function DarkStorySection() {
         }
       )
 
-      // Animate the wavy bottom divider
-      gsap.to('.wave-divider', {
-        x: '-50%',
-        ease: 'none',
-        scrollTrigger: {
-          trigger: containerRef.current,
-          start: 'top bottom',
-          end: 'bottom top',
-          scrub: 0.5,
-        }
-      })
+
 
       // Reveal paragraphs one by one on scroll
       textRefs.current.forEach((el, index) => {
@@ -81,7 +71,6 @@ export function DarkStorySection() {
       style={{
         color: '#fff',
         position: 'relative',
-        overflow: 'hidden',
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
@@ -208,12 +197,14 @@ export function DarkStorySection() {
 
       {/* Animated Wavy Bottom Divider */}
       <div 
+        className="wave-divider-container"
         style={{ 
           position: 'absolute', 
-          bottom: '-1px', 
+          bottom: 0, 
           left: 0, 
           width: '200%', 
           height: 'clamp(60px, 8vw, 120px)', 
+          transform: 'translateY(99%)', // Push it entirely below the black section (99% to avoid a hairline gap)
           zIndex: 10,
           pointerEvents: 'none'
         }}
@@ -225,13 +216,12 @@ export function DarkStorySection() {
           style={{ width: '100%', height: '100%', display: 'block' }}
         >
           {/* 
-            Path creates a perfect sine wave.
-            0->500 is one cycle. 1000 is two cycles.
-            By translating -50% (1000 units), it loops seamlessly!
+            Draw a black wave that hangs down from the top edge. 
+            The rest of the SVG is transparent.
           */}
           <path 
-            d="M 0,50 Q 125,100 250,50 T 500,50 T 750,50 T 1000,50 T 1250,50 T 1500,50 T 1750,50 T 2000,50 L 2000,105 L 0,105 Z" 
-            fill="var(--bg)" 
+            d="M 0,0 L 0,50 Q 125,100 250,50 T 500,50 T 750,50 T 1000,50 T 1250,50 T 1500,50 T 1750,50 T 2000,50 L 2000,0 Z" 
+            fill="#000" 
           />
         </svg>
       </div>
