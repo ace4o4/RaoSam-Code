@@ -1,48 +1,169 @@
 'use client'
 
-import { useRef, useEffect } from 'react'
+import { useRef, useEffect, useState } from 'react'
 import { gsap } from '@/hooks/useGsap'
 
 const SKILL_CATEGORIES = [
   {
     title: 'Frontend & UI',
-    skills: ['React', 'Next.js', 'Vue', 'Framer Motion', 'Three.js', 'WebGL', 'Tailwind CSS']
+    skills: ['React', 'Next.js', 'Vue', 'Framer Motion', 'Three.js', 'WebGL', 'Tailwind CSS', 'GSAP', 'Zustand']
   },
   {
     title: 'Backend & Data',
-    skills: ['Node.js', 'Python', 'FastAPI', 'PostgreSQL', 'MongoDB', 'Supabase', 'GraphQL']
+    skills: ['Node.js', 'Python', 'FastAPI', 'PostgreSQL', 'MongoDB', 'Supabase', 'GraphQL', 'Redis']
   },
   {
     title: 'Infrastructure & Tools',
-    skills: ['AWS', 'Docker', 'Vercel', 'GitHub Actions', 'Linux', 'Figma', 'Git']
+    skills: ['AWS', 'Docker', 'Vercel', 'GitHub Actions', 'Linux', 'Figma', 'Git', 'Nginx']
   }
 ]
 
+function AccordionRow({ 
+  category, 
+  isActive, 
+  onClick 
+}: { 
+  category: typeof SKILL_CATEGORIES[0], 
+  isActive: boolean, 
+  onClick: () => void 
+}) {
+  const contentRef = useRef<HTMLDivElement>(null)
+  const iconRef = useRef<HTMLSpanElement>(null)
+
+  useEffect(() => {
+    if (!contentRef.current || !iconRef.current) return
+    
+    if (isActive) {
+      gsap.to(contentRef.current, { 
+        height: 'auto', 
+        opacity: 1, 
+        duration: 0.6, 
+        ease: 'power3.out' 
+      })
+      gsap.to(iconRef.current, {
+        rotate: 45,
+        duration: 0.4,
+        ease: 'back.out(1.5)'
+      })
+    } else {
+      gsap.to(contentRef.current, { 
+        height: 0, 
+        opacity: 0, 
+        duration: 0.5, 
+        ease: 'power3.inOut' 
+      })
+      gsap.to(iconRef.current, {
+        rotate: 0,
+        duration: 0.4,
+        ease: 'power3.inOut'
+      })
+    }
+  }, [isActive])
+
+  return (
+    <div style={{ borderBottom: '1px solid var(--border)' }}>
+      <button 
+        onClick={onClick}
+        style={{
+          width: '100%',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          padding: '2.5rem 0',
+          background: 'transparent',
+          border: 'none',
+          cursor: 'pointer',
+          textAlign: 'left'
+        }}
+      >
+        <h3 
+          style={{
+            fontFamily: 'var(--display-font)',
+            fontSize: 'clamp(2.5rem, 4vw, 5rem)',
+            textTransform: 'uppercase',
+            color: isActive ? 'var(--accent)' : 'var(--text)',
+            transition: 'color 0.3s ease',
+            lineHeight: 1,
+            margin: 0
+          }}
+        >
+          {category.title}
+        </h3>
+        <span 
+          ref={iconRef}
+          style={{
+            fontSize: 'clamp(2rem, 3vw, 4rem)',
+            color: 'var(--text-muted)',
+            fontFamily: 'var(--font-inter)',
+            fontWeight: 300,
+            lineHeight: 1
+          }}
+        >
+          +
+        </span>
+      </button>
+      
+      <div 
+        ref={contentRef} 
+        style={{ 
+          height: 0, 
+          overflow: 'hidden', 
+          opacity: 0 
+        }}
+      >
+        <div 
+          style={{ 
+            display: 'flex', 
+            flexWrap: 'wrap', 
+            gap: '1rem',
+            paddingBottom: '3rem'
+          }}
+        >
+          {category.skills.map((skill, j) => (
+            <span 
+              key={j}
+              className="premium-panel"
+              style={{
+                fontFamily: 'var(--font-inter)',
+                fontSize: '1rem',
+                fontWeight: 600,
+                color: 'var(--text)',
+                padding: '0.8rem 1.5rem',
+                borderRadius: '8px',
+                letterSpacing: '0.05em',
+                background: 'rgba(255,255,255,0.03)'
+              }}
+            >
+              {skill}
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}
+
 export function Skills() {
   const ref = useRef<HTMLElement>(null)
+  const [activeIndex, setActiveIndex] = useState<number | null>(0)
   
   useEffect(() => {
     const el = ref.current
     if (!el) return
 
-    const elements = el.querySelectorAll('.story-reveal')
-    
-    elements.forEach((elem) => {
-      gsap.fromTo(elem, 
-        { opacity: 0, y: 30, filter: 'blur(10px)' },
-        { 
-          opacity: 1, 
-          y: 0, 
-          filter: 'blur(0px)',
-          duration: 1.2,
-          ease: 'back.out(1.4)',
-          scrollTrigger: {
-            trigger: elem,
-            start: 'top 85%',
-          }
+    gsap.fromTo(el, 
+      { opacity: 0, y: 50 },
+      { 
+        opacity: 1, 
+        y: 0, 
+        duration: 1.2,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 75%',
         }
-      )
-    })
+      }
+    )
   }, [])
 
   return (
@@ -50,7 +171,7 @@ export function Skills() {
       id="skills"
       ref={ref}
       style={{
-        padding: 'clamp(3rem, 5vw, 6rem) clamp(1.5rem, 6vw, 4rem)', // Reduced vertical padding to cut white space
+        padding: 'clamp(1rem, 2vw, 2rem) clamp(1.5rem, 6vw, 4rem)', // Extremely tight vertical padding
         maxWidth: '1400px',
         margin: '0 auto',
         minHeight: '100vh',
@@ -63,7 +184,6 @@ export function Skills() {
     >
       {/* Header */}
       <div
-        className="story-reveal"
         style={{
           marginBottom: '5rem',
           display: 'flex',
@@ -97,53 +217,22 @@ export function Skills() {
         </p>
       </div>
 
-      {/* Grid */}
+      {/* Editorial Accordion */}
       <div 
         style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-          gap: '4rem',
+          borderTop: '1px solid var(--border)',
+          display: 'flex',
+          flexDirection: 'column'
         }}
       >
-        {SKILL_CATEGORIES.map((category, i) => {
-          const rotateClass = `rotate-${(i % 4) + 1}`
-          return (
-          <div key={i} className={`story-reveal doodle-border ${rotateClass}`} style={{ padding: '2.5rem 2rem', background: 'var(--glass)' }}>
-            <div className="masking-tape" style={{ transform: `translateX(-50%) rotate(${i % 2 === 0 ? '-3deg' : '2deg'})` }}></div>
-            <h3
-              style={{
-                fontFamily: 'var(--doodle-font)',
-                fontSize: '1.75rem',
-                color: 'var(--text)',
-                paddingBottom: '1.25rem',
-                borderBottom: '2px dashed var(--border)',
-                marginBottom: '1.5rem',
-              }}
-            >
-              {category.title}
-            </h3>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.8rem' }}>
-              {category.skills.map((skill, j) => (
-                <span 
-                  key={j}
-                  style={{
-                    fontFamily: 'var(--font-inter)',
-                    fontSize: '0.9rem',
-                    fontWeight: 500,
-                    color: 'var(--text)',
-                    background: 'var(--bg-secondary)',
-                    padding: '0.4rem 1rem',
-                    borderRadius: '255px 15px 225px 15px/15px 225px 15px 255px',
-                    border: '1px solid var(--border)',
-                    boxShadow: '2px 2px 0px var(--accent-dim)'
-                  }}
-                >
-                  {skill}
-                </span>
-              ))}
-            </div>
-          </div>
-        )})}
+        {SKILL_CATEGORIES.map((category, i) => (
+          <AccordionRow 
+            key={i} 
+            category={category} 
+            isActive={activeIndex === i}
+            onClick={() => setActiveIndex(activeIndex === i ? null : i)}
+          />
+        ))}
       </div>
     </section>
   )

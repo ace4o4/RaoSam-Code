@@ -44,9 +44,9 @@ export function DiagonalMarqueeTransition() {
       style={{
         width: '100%',
         position: 'relative',
-        margin: '2rem 0', // Reduced from 8rem to remove excess whitespace
+        margin: '0', // Removed margin entirely
         zIndex: 5,
-        height: 'clamp(200px, 20vw, 300px)', // Fixed height for absolute children
+        height: 'clamp(150px, 12vw, 220px)', // Hugs the tape much tighter
         overflow: 'hidden',
       }}
     >
