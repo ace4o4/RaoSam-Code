@@ -318,3 +318,73 @@ main p, main span {
   0% { transform: translate3d(0, 0, 0); }
   100% { transform: translate3d(-50%, 0, 0); }
 }
+
+/* ─── Comic Book Utilities ──────────────────────────────────────── */
+.comic-panel {
+  border: 4px solid var(--border);
+  background: var(--bg);
+  box-shadow: 8px 8px 0px var(--border);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.comic-panel:hover {
+  transform: translateY(-5px) scale(1.02);
+  z-index: 10;
+}
+
+.halftone-yellow {
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--accent) 3px, transparent 3px);
+  background-size: 12px 12px;
+}
+
+.halftone-red {
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--accent-alt) 3px, transparent 3px);
+  background-size: 12px 12px;
+}
+
+.speech-bubble {
+  position: relative;
+  background: var(--bg);
+  border: 4px solid var(--border);
+  border-radius: 20px;
+  padding: 1.5rem 2rem;
+  box-shadow: 6px 6px 0px var(--border);
+  color: var(--text);
+  font-family: var(--font-inter), sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.speech-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -20px;
+  left: 40px;
+  border-width: 20px 20px 0 0;
+  border-style: solid;
+  border-color: var(--border) transparent transparent transparent;
+}
+
+.speech-bubble::before {
+  content: '';
+  position: absolute;
+  bottom: -13px;
+  left: 43px;
+  border-width: 15px 15px 0 0;
+  border-style: solid;
+  border-color: var(--bg) transparent transparent transparent;
+  z-index: 1;
+}
+
+.comic-burst-text {
+  font-family: var(--display-font);
+  font-size: clamp(3rem, 6vw, 5rem);
+  color: var(--accent);
+  text-shadow: 4px 4px 0px var(--border), -2px -2px 0px var(--border), 2px -2px 0px var(--border), -2px 2px 0px var(--border), 2px 2px 0px var(--border);
+  text-transform: uppercase;
+  transform: rotate(-5deg);
+  display: inline-block;
+}
