@@ -34,7 +34,8 @@ export function DiagonalMarqueeTransition() {
     "DESIGN THINKER",
     "PROBLEM SOLVER"
   ]
-
+ // 123
+ 
   // Create a massively long array for seamless looping on ultra-wide screens
   const repeatedWords = [...words, ...words, ...words, ...words, ...words, ...words, ...words, ...words]
 
